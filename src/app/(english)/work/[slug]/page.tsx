@@ -22,6 +22,8 @@ export default async function ProjectPage({ params }: Props) {
   const index = projects.findIndex((item) => item.slug === slug);
   const project = projects[index];
   if (!project) notFound();
+  const isInProgress =
+    project.status === "In development" || project.status === "In progress";
   const next = projects[(index + 1) % projects.length];
   return (
     <div className="container inner-page case-study">
@@ -94,10 +96,9 @@ export default async function ProjectPage({ params }: Props) {
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            {(project.status === "In development" ||
-              project.status === "Personal project") && (
+            {(isInProgress || project.status === "Personal project") && (
               <p className="case-note">
-                {project.status === "In development"
+                {isInProgress
                   ? "This project is in development. Features describe the work in progress; production scale and capacity have not been measured."
                   : "A personal learning project exploring the technologies and workflows described here."}
               </p>
@@ -108,7 +109,7 @@ export default async function ProjectPage({ params }: Props) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              {project.status === "In development"
+              {isInProgress
                 ? "Visit project website"
                 : "Explore the website"}
               <Arrow />

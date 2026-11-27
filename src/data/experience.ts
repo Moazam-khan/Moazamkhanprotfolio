@@ -96,7 +96,7 @@ export const experiences = [
     role: "Full Stack Developer",
     type: "Freelance",
     description:
-      "Built and deployed responsive web applications for small businesses and individual clients using React and modern JavaScript frameworks. Designed and integrated REST APIs supporting dynamic content, authentication, and scalable client functionality. Managed hosting, domain configuration, and on-page SEO for production deployments. Delivered projects include: HAG (hag.ae), SAF Automation LLC (safautmationllc.com), Gems and Minerals Paradise — in progress (gemsandmineralsparadise.com), Own It Digital (ownitdigital.co.uk), Whippy Brothers (whippybrothers.uk), UJ Easy Life (ujeasylife.com), and the Moazam Khan Portfolio.",
+      "Built and deployed responsive web applications for small businesses and individual clients using React and modern JavaScript frameworks. Designed and integrated REST APIs supporting dynamic content, authentication, and scalable client functionality. Managed hosting, domain configuration, and on-page SEO for production deployments. Delivered projects include: HAG (hag.ae), SAF Automation LLC (safautmationllc.com), Gems and Minerals Paradise — in progress (gemsandmineralsparadise-frontend-one.vercel.app), Own It Digital (ownitdigital.co.uk), Whippy Brothers (whippybrothers.uk), UJ Easy Life (ujeasylife.com), and the Moazam Khan Portfolio.",
     technologies: [
       "React",
       "Next.js",
@@ -119,9 +119,9 @@ export const experiences = [
     location: "Thailand ",
     role: "Full-Stack Web Developer",
     type: "Freelance",
-    website: "gemsandmineralsparadise.com",
+    website: "gemsandmineralsparadise-frontend-one.vercel.app",
     description:
-      "Developing (in progress) a full-featured multi-currency online marketplace at gemsandmineralsparadise.com for gems, minerals, crystals, and related products. Built with modern full-stack technologies, including vendor dashboards, inventory management, a comprehensive admin panel, integrated AI support powered by GPT-4, and secure payment gateways via Stripe and PayPal.",
+      "Developing (in progress) a full-featured multi-currency online marketplace at gemsandmineralsparadise-frontend-one.vercel.app for gems, minerals, crystals, and related products. Built with modern full-stack technologies, including vendor dashboards, inventory management, a comprehensive admin panel, integrated AI support powered by GPT-4, and secure payment gateways via Stripe and PayPal.",
     technologies: [
       "Next.js",
       "Tailwind CSS",

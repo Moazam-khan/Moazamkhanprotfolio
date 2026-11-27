@@ -82,9 +82,9 @@ export const projects: Project[] = [
     slug: "gems-and-minerals-paradise",
     title: "Gems & Minerals Paradise",
     image: "/images/gem.webp",
-    url: "https://www.Gemsandmineralsparadise.com",
+    url: "https://gemsandmineralsparadise-frontend-one.vercel.app/",
     category: "Platforms",
-    status: "In development",
+    status: "In progress",
     eyebrow: "MULTI-VENDOR MARKETPLACE",
     summary:
       "A marketplace connecting gems, minerals, and the people who value them.",
