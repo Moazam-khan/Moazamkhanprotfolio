@@ -1,4 +1,5 @@
 import { BusinessSolutions } from "@/components/BusinessSolutions";
+import { ClientSystems } from "@/components/ClientSystems";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -279,6 +280,7 @@ function Home() {
           </Link>
         </div>
       </section>
+      <ClientSystems locale="ar" />
       <BusinessSolutions locale="ar" />
       <Contact />
     </>
