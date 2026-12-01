@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { PageIntro } from "@/components/PageIntro";
 import { Arrow, WhatsApp } from "@/components/Icon";
 import { profile } from "@/data/profile";
@@ -19,6 +20,13 @@ export default function ContactPage() {
       />
       <div className="contact-page-grid">
         <div>
+          <Image
+            className="contact-avatar"
+            src="/images/moazam-avatar.png"
+            alt="Moazam Khan"
+            width={120}
+            height={131}
+          />
           <span className="eyebrow">
             <i className="orange-dot" />
             Based in Riyadh, Saudi Arabia

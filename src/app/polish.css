@@ -609,3 +609,21 @@ html[data-page-visible="false"] *::after {
     padding: 0;
   }
 }
+
+/* Contact avatar */
+.contact-avatar {
+  display: block;
+  width: 88px;
+  height: 88px;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border-radius: 50%;
+  border: 2px solid var(--warm);
+  box-shadow:
+    0 0 0 6px #e39c6e14,
+    0 12px 30px #0008;
+  margin-bottom: 26px;
+}
+.contact-content .contact-avatar {
+  margin-inline: auto;
+}

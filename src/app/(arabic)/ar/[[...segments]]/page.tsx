@@ -69,6 +69,13 @@ function Contact() {
         </span>
       </div>
       <div className="contact-content" data-reveal>
+        <Image
+          className="contact-avatar"
+          src="/images/moazam-avatar.png"
+          alt="معظم خان"
+          width={120}
+          height={131}
+        />
         <p className="eyebrow">
           <span className="status-dot" /> متاح لمناقشة المشاريع
         </p>

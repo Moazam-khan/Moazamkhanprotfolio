@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { profile } from "@/data/profile";
 import { Arrow, WhatsApp } from "./Icon";
 
@@ -12,6 +13,13 @@ export function ContactSection() {
         <span>Let’s make it useful</span>
       </div>
       <div className="contact-content" data-reveal>
+        <Image
+          className="contact-avatar"
+          src="/images/moazam-avatar.png"
+          alt="Moazam Khan"
+          width={120}
+          height={131}
+        />
         <p className="eyebrow">
           <span className="status-dot" /> Open to projects & conversations
         </p>
