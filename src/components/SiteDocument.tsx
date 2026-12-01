@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { WhatsApp } from "@/components/Icon";
 import { mediumProfile } from "@/data/writing";
 import { profile } from "@/data/profile";
+import { whatsappHref } from "@/lib/contact";
 import { siteOrigin } from "@/lib/site";
 import "@/app/globals.css";
 import "@/app/polish.css";
@@ -98,6 +99,14 @@ export function SiteDocument({
     jobTitle: profile.role,
     description: profile.description,
     sameAs: [profile.linkedin, profile.github, mediumProfile],
+    telephone: profile.phone,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "business inquiries",
+      telephone: profile.phone,
+      url: whatsappHref("en"),
+      availableLanguage: ["English", "Arabic"],
+    },
     ...(siteOrigin
       ? {
           "@id": siteOrigin + "/#moazam-khan",
@@ -154,7 +163,7 @@ export function SiteDocument({
           <Footer locale={locale} />
           <a
             className="whatsapp-float"
-            href={profile.whatsapp}
+            href={whatsappHref(locale)}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={

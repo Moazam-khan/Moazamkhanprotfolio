@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { profile } from "@/data/profile";
+import { whatsappHref } from "@/lib/contact";
 import { Arrow, WhatsApp } from "./Icon";
 
 export function ContactSection() {
@@ -31,7 +32,7 @@ export function ContactSection() {
         <div className="contact-actions">
           <a
             className="button button-light"
-            href={profile.whatsapp}
+            href={whatsappHref("en")}
             target="_blank"
             rel="noopener noreferrer"
           >

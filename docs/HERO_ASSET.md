@@ -6,7 +6,7 @@ Source: public/assets/moazam.jpg. The original image is retained. Other portrait
 
 Selected generated file: C:/Users/hp/.codex/generated_images/01a19b0b-d7e6-7201-915b-3098545cf86d/exec-2251673e-1f16-45cd-b964-438499cb4e45.png
 
-Project asset: public/images/moazam-cutout.webp (1100 × 996; alpha preserved). Converted to WebP for delivery.
+Project asset: docs/assets/moazam-cutout.webp (1100 × 996; alpha preserved). Converted to WebP for delivery.
 
 ## Final edit prompt
 
@@ -14,11 +14,11 @@ Use case: background-extraction. Asset type: colorful portfolio hero portrait cu
 
 ## Active portrait replacement
 
-The owner supplied a new suit portrait and requested replacing the previous hero picture. The active hero now references public/images/moazam-suit.jpg, copied byte-for-byte from the uploaded JPEG. The previous cutout is no longer used in the hero. Framing and edge fading use CSS; this replacement image was not AI edited.
+The owner supplied a new suit portrait and requested replacing the previous hero picture. The active hero now references docs/assets/moazam-suit.jpg, copied byte-for-byte from the uploaded JPEG. The previous cutout is no longer used in the hero. Framing and edge fading use CSS; this replacement image was not AI edited.
 
 ## AI-enhanced suit portrait
 
-At the owner's request for a clearer, higher-quality hero picture, the supplied public/images/moazam-suit.jpg was used as the sole edit target in the built-in image_gen tool. The original upload is preserved.
+At the owner's request for a clearer, higher-quality hero picture, the supplied docs/assets/moazam-suit.jpg was used as the sole edit target in the built-in image_gen tool. The original upload is preserved.
 
 Active project asset: public/images/moazam-suit-hd.webp — 1065 × 1476, 224496 bytes, alpha transparency preserved. This is an AI-enhanced restoration, not an assertion that the original photograph contained recoverable detail at that resolution.
 
@@ -27,3 +27,7 @@ Generated source: C:/Users/hp/.codex/generated_images/01a19b0b-d7e6-7201-915b-30
 ### Final enhancement prompt
 
 Use case: identity-preserve photo restoration and background-extraction. Image 1 is the ONLY edit target: the supplied photograph of the real person wearing a black suit, white shirt, dotted black tie, with hands on hips, looking toward the viewer's right. Create a clean high-resolution, realistically detailed restoration for a portfolio hero, targeting approximately 2048 pixels on the long edge if supported. Remove the whiteboard, room walls, writing, and other background elements completely and return genuine transparent alpha. Preserve the exact same person and recognizable facial proportions, nose, eyebrows, eyes, hairline, moustache, expression, gaze direction, body proportions, hands-on-hips pose, suit, shirt, tie, pocket details, and natural colors. Keep the camera angle and framing from the full head to the waist/hips, with minimal empty margin above the hair. Improve clarity, reduce compression noise, and gently recover natural hair and fabric texture; do not create a different face, beauty-retouch, smooth skin unnaturally, change age, alter hairstyle, alter anatomy, add accessories, or invent extra garment details. Keep the result photographic rather than illustrated or cartoon-like. Natural restrained sharpening, no halos. No text, watermark, border, glow, shadow, or new background.
+
+## Retired source files
+
+The cutout and the original suit upload are no longer referenced by any page. They moved from `public/images/` to `docs/assets/`, so they stay in the repository as source material but are no longer deployed with the site. The active portrait remains `public/images/moazam-suit-hd.webp`.

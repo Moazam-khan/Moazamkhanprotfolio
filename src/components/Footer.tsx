@@ -1,6 +1,7 @@
 import type { Locale } from "@/lib/locales";
 import Link from "next/link";
 import { profile } from "@/data/profile";
+import { whatsappHref } from "@/lib/contact";
 import { Arrow } from "./Icon";
 
 export function Footer({ locale }: { locale: Locale }) {
@@ -15,7 +16,11 @@ export function Footer({ locale }: { locale: Locale }) {
         <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
           LinkedIn <Arrow />
         </a>
-        <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer">
+        <a
+          href={whatsappHref(locale)}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           {arabic ? "واتساب" : "WhatsApp"} <Arrow />
         </a>
         <a href={profile.github} target="_blank" rel="noopener noreferrer">

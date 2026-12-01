@@ -2,6 +2,7 @@ import Image from "next/image";
 import { PageIntro } from "@/components/PageIntro";
 import { Arrow, WhatsApp } from "@/components/Icon";
 import { profile } from "@/data/profile";
+import { whatsappHref } from "@/lib/contact";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata(
@@ -38,13 +39,12 @@ export default function ContactPage() {
           </h2>
           <p>
             Tell me a little about the project, who it’s for, and what you want
-            to make possible. LinkedIn is the best place to start the
-            conversation.
+            to make possible. WhatsApp is the quickest way to reach me.
           </p>
           <div className="contact-actions">
             <a
               className="button button-light"
-              href={profile.whatsapp}
+              href={whatsappHref("en")}
               target="_blank"
               rel="noopener noreferrer"
             >

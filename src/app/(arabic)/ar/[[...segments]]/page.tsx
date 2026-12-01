@@ -14,6 +14,7 @@ import {
 } from "@/data/projects.ar";
 import { featuredProjects } from "@/data/projects";
 import { profile } from "@/data/profile";
+import { whatsappHref } from "@/lib/contact";
 import { pageMetadata } from "@/lib/site";
 import { portfolioSections } from "@/lib/locales";
 import { arabicDescription, skills, experience } from "@/data/profile.ar";
@@ -83,13 +84,18 @@ function Contact() {
         <div className="contact-actions">
           <a
             className="button button-light"
-            href={profile.whatsapp}
+            href={whatsappHref("ar")}
             target="_blank"
             rel="noopener noreferrer"
           >
             <WhatsApp /> تواصل عبر واتساب
           </a>
-          <a className="button" href={profile.linkedin}>
+          <a
+            className="button"
+            href={profile.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             تواصل معي عبر LinkedIn <Arrow />
           </a>
         </div>
