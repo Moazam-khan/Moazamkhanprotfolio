@@ -1,5 +1,5 @@
 import { profile } from "@/data/profile";
-import { Arrow } from "./Icon";
+import { Arrow, WhatsApp } from "./Icon";
 
 export function ContactSection() {
   return (
@@ -20,14 +20,24 @@ export function ContactSection() {
           <br />
           with <em>a conversation.</em>
         </h2>
-        <a
-          className="button button-light"
-          href={profile.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Contact me on LinkedIn <Arrow />
-        </a>
+        <div className="contact-actions">
+          <a
+            className="button button-light"
+            href={profile.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <WhatsApp /> Chat on WhatsApp
+          </a>
+          <a
+            className="button"
+            href={profile.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Contact me on LinkedIn <Arrow />
+          </a>
+        </div>
         <p>
           SaaS products, ERPNext, AI automation, or a custom mobile application.
           <br />

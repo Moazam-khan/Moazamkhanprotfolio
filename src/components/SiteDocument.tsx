@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import { SiteHeader } from "@/components/SiteHeader";
 import { MotionProvider } from "@/components/MotionProvider";
 import { Footer } from "@/components/Footer";
+import { WhatsApp } from "@/components/Icon";
 import { mediumProfile } from "@/data/writing";
 import { profile } from "@/data/profile";
 import { siteOrigin } from "@/lib/site";
@@ -145,6 +146,18 @@ export function SiteDocument({
           <SiteHeader locale={locale} />
           <main id="main">{children}</main>
           <Footer locale={locale} />
+          <a
+            className="whatsapp-float"
+            href={profile.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={
+              arabic ? "تواصل معي عبر واتساب" : "Chat with me on WhatsApp"
+            }
+            title={arabic ? "واتساب" : "WhatsApp"}
+          >
+            <WhatsApp />
+          </a>
         </MotionProvider>
       </body>
     </html>

@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { WritingList, writingCopy } from "@/components/WritingList";
-import { Arrow } from "@/components/Icon";
+import { Arrow, WhatsApp } from "@/components/Icon";
 import { ParticleField } from "@/components/ParticleField";
 import {
   arabicCategories,
@@ -73,9 +73,19 @@ function Contact() {
           <span className="status-dot" /> متاح لمناقشة المشاريع
         </p>
         <h2>لنتحدث عن مشروعك</h2>
-        <a className="button button-light" href={profile.linkedin}>
-          تواصل معي عبر LinkedIn <Arrow />
-        </a>
+        <div className="contact-actions">
+          <a
+            className="button button-light"
+            href={profile.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <WhatsApp /> تواصل عبر واتساب
+          </a>
+          <a className="button" href={profile.linkedin}>
+            تواصل معي عبر LinkedIn <Arrow />
+          </a>
+        </div>
         <p>
           أخبرني بما تحتاجه، سواء كان تطبيقًا أو منصة SaaS أو نظامًا مخصصًا
           لأعمالك.

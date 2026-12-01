@@ -1,5 +1,5 @@
 import { PageIntro } from "@/components/PageIntro";
-import { Arrow } from "@/components/Icon";
+import { Arrow, WhatsApp } from "@/components/Icon";
 import { profile } from "@/data/profile";
 import { pageMetadata } from "@/lib/site";
 
@@ -33,14 +33,24 @@ export default function ContactPage() {
             to make possible. LinkedIn is the best place to start the
             conversation.
           </p>
-          <a
-            className="button button-light"
-            href={profile.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Connect on LinkedIn <Arrow />
-          </a>
+          <div className="contact-actions">
+            <a
+              className="button button-light"
+              href={profile.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <WhatsApp /> Chat on WhatsApp
+            </a>
+            <a
+              className="button"
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Connect on LinkedIn <Arrow />
+            </a>
+          </div>
         </div>
         <div className="conversation-list">
           {[

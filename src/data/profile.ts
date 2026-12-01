@@ -9,6 +9,8 @@ export const profile = {
     "Full stack developer in Riyadh building SaaS products, custom software, and mobile applications. Experienced in ERPNext customization, server deployment, and AI invoice automation with Ollama and OpenAI.",
   linkedin: "https://www.linkedin.com/in/moazamkhan/",
   github: "https://github.com/Moazam-khan",
+  phone: "+966 50 254 4790",
+  whatsapp: "https://wa.me/966502544790",
 } as const;
 
 export const capabilities = [

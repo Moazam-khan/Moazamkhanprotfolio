@@ -15,6 +15,9 @@ export function Footer({ locale }: { locale: Locale }) {
         <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
           LinkedIn <Arrow />
         </a>
+        <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer">
+          {arabic ? "واتساب" : "WhatsApp"} <Arrow />
+        </a>
         <a href={profile.github} target="_blank" rel="noopener noreferrer">
           GitHub <Arrow />
         </a>
