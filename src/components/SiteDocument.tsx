@@ -154,9 +154,11 @@ export function SiteDocument({
             aria-label={
               arabic ? "تواصل معي عبر واتساب" : "Chat with me on WhatsApp"
             }
-            title={arabic ? "واتساب" : "WhatsApp"}
           >
             <WhatsApp />
+            <span className="whatsapp-float-label">
+              {arabic ? "واتساب" : "WhatsApp"}
+            </span>
           </a>
         </MotionProvider>
       </body>

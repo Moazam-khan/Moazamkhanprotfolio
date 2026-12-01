@@ -543,32 +543,38 @@ html[data-page-visible="false"] *::after {
 }
 .whatsapp-float {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
-  z-index: 90;
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
+  right: 20px;
+  bottom: 74px;
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px 10px 12px;
+  border: 2px solid #ffffffd9;
+  border-radius: 999px;
   background: #25d366;
   color: #fff;
+  font: 600 14px/1 var(--sans);
+  letter-spacing: 0.01em;
   box-shadow:
-    0 10px 30px #0006,
-    0 0 0 6px #25d36622;
+    0 12px 32px #000a,
+    0 0 0 6px #25d36633;
   transition:
     transform 0.2s,
-    box-shadow 0.2s;
+    box-shadow 0.2s,
+    background 0.2s;
 }
 .whatsapp-float svg {
   width: 28px;
   height: 28px;
+  flex: none;
 }
 .whatsapp-float:hover {
-  transform: translateY(-2px) scale(1.05);
+  background: #1ebe5b;
+  transform: translateY(-2px);
   box-shadow:
-    0 14px 34px #0007,
-    0 0 0 8px #25d36633;
+    0 16px 36px #000b,
+    0 0 0 9px #25d36640;
 }
 .whatsapp-float:focus-visible {
   outline: 2px solid var(--text);
@@ -576,16 +582,30 @@ html[data-page-visible="false"] *::after {
 }
 [dir="rtl"] .whatsapp-float {
   right: auto;
-  left: 24px;
+  left: 20px;
+  bottom: 24px;
+  padding: 10px 12px 10px 20px;
 }
-@media (max-width: 600px) {
+@media (max-width: 700px) {
   .whatsapp-float {
-    right: 16px;
-    bottom: 16px;
-    width: 52px;
-    height: 52px;
+    right: 12px;
+    bottom: 62px;
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    justify-content: center;
+  }
+  .whatsapp-float-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
   [dir="rtl"] .whatsapp-float {
-    left: 16px;
+    left: 12px;
+    bottom: 16px;
+    padding: 0;
   }
 }
