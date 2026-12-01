@@ -80,6 +80,9 @@ export const metadata: Metadata = {
   },
 };
 
+const motionBootstrap =
+  'try{var d=document.documentElement,p=null;try{p=localStorage.getItem("mk-motion")}catch(e){}d.dataset.motion=p!=="off"&&!matchMedia("(prefers-reduced-motion: reduce)").matches?"on":"off"}catch(e){}';
+
 export function SiteDocument({
   children,
   locale,
@@ -128,8 +131,11 @@ export function SiteDocument({
       lang={locale}
       dir={arabic ? "rtl" : "ltr"}
       className={`${sans.variable} ${serif.variable}`}
+      suppressHydrationWarning
     >
       <body>
+        {/* Decide motion before the first paint so entrances never flash or restart. */}
+        <script dangerouslySetInnerHTML={{ __html: motionBootstrap }} />
         <a className="skip-link" href="#main">
           {arabic ? "انتقل إلى المحتوى" : "Skip to content"}
         </a>

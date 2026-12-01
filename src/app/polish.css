@@ -627,3 +627,62 @@ html[data-page-visible="false"] *::after {
 .contact-content .contact-avatar {
   margin-inline: auto;
 }
+
+/* Stable entrances. The hero and page intros animate in CSS from the first
+   paint (motion is decided by an inline head script), and scroll reveals only
+   hide content that is still below the fold. */
+html[data-motion="on"] [data-reveal-pending] {
+  opacity: 0;
+}
+@media print {
+  [data-reveal-pending] {
+    opacity: 1 !important;
+  }
+}
+@keyframes mk-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes mk-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+html[data-motion="on"]
+  :is(.hero-kicker, .hero h1, .hero-description, .hero-actions),
+html[data-motion="on"] .page-intro > :nth-child(-n + 4) {
+  animation: mk-rise 0.95s var(--ease-soft) backwards;
+}
+html[data-motion="on"] .hero-kicker {
+  animation-delay: 70ms;
+}
+html[data-motion="on"] .hero h1 {
+  animation-delay: 170ms;
+}
+html[data-motion="on"] .hero-description {
+  animation-delay: 270ms;
+}
+html[data-motion="on"] .hero-actions {
+  animation-delay: 370ms;
+}
+html[data-motion="on"] .page-intro > :nth-child(2) {
+  animation-delay: 90ms;
+}
+html[data-motion="on"] .page-intro > :nth-child(3) {
+  animation-delay: 180ms;
+}
+html[data-motion="on"] .page-intro > :nth-child(4) {
+  animation-delay: 270ms;
+}
+html[data-motion="on"] .hero-portrait img {
+  animation: mk-fade 1.5s var(--ease-soft) backwards;
+}

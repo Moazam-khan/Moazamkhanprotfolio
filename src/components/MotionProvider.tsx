@@ -19,7 +19,9 @@ export function MotionProvider({
 }) {
   const pathname = usePathname();
   const arabic = locale === "ar";
-  const [enabled, setEnabled] = useState(false);
+  // null until the stored preference is read. The inline head script has
+  // already applied it to <html>, so nothing is written before then.
+  const [enabled, setEnabled] = useState<boolean | null>(null);
   const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
@@ -42,6 +44,7 @@ export function MotionProvider({
   }, []);
 
   useEffect(() => {
+    if (enabled === null) return;
     document.documentElement.dataset.motion = enabled ? "on" : "off";
   }, [enabled]);
 
@@ -54,6 +57,7 @@ export function MotionProvider({
       return;
     const animations = new Set<Animation>();
     const seen = new WeakSet<Element>();
+    const pending = new Set<Element>();
     const ambientElements = new Set<HTMLElement>();
     const ease = "cubic-bezier(0.22, 1, 0.36, 1)";
     const revealSelector =
@@ -72,71 +76,71 @@ export function MotionProvider({
       );
     }
 
-    // Animate on entry without making server-rendered content depend on JavaScript.
+    // Opacity and transform only: both stay on the compositor, so reveals never
+    // add layout or paint work while the page is scrolling.
+    function reveal(element: Element) {
+      if (element.matches(".project-image img,.about-photo,.case-image")) {
+        play(
+          element,
+          [
+            { clipPath: "inset(0 0 14% 0 round 12px)", opacity: 0.35 },
+            { clipPath: "inset(0 0 0% 0 round 12px)", opacity: 1 },
+          ],
+          { duration: 1050, easing: ease, fill: "backwards" },
+        );
+        return;
+      }
+      const siblings = element.parentElement?.querySelectorAll(
+        ":scope > :is(" + revealSelector + ")",
+      );
+      const index = siblings ? Array.from(siblings).indexOf(element) : 0;
+      play(
+        element,
+        [
+          { opacity: 0, transform: "translate3d(0, 18px, 0)" },
+          { opacity: 1, transform: "translate3d(0, 0, 0)" },
+        ],
+        {
+          duration: 760,
+          delay: Math.min(Math.max(index, 0) * 65, 180),
+          easing: ease,
+          fill: "backwards",
+        },
+      );
+      if (element.matches(".section-heading")) {
+        element.querySelectorAll(".heading-line").forEach((line, lineIndex) => {
+          play(
+            line,
+            [
+              { opacity: 0, transform: "translate3d(0, 18px, 0)" },
+              { opacity: 1, transform: "translate3d(0, 0, 0)" },
+            ],
+            {
+              duration: 850,
+              delay: 90 + lineIndex * 120,
+              easing: ease,
+              fill: "backwards",
+            },
+          );
+        });
+      }
+    }
+
+    // Content below the fold is held hidden before it scrolls into view, so it
+    // never shows, vanishes and fades back in. Content already on screen when
+    // the page loads is left alone instead of flickering.
     const reveals = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting || seen.has(entry.target)) continue;
           seen.add(entry.target);
+          pending.delete(entry.target);
           reveals.unobserve(entry.target);
-          const siblings = entry.target.parentElement?.querySelectorAll(
-            ":scope > :is(" + revealSelector + ")",
-          );
-          const index = siblings
-            ? Array.from(siblings).indexOf(entry.target)
-            : 0;
-          if (
-            entry.target.matches(".project-image img,.about-photo,.case-image")
-          ) {
-            play(
-              entry.target,
-              [
-                { clipPath: "inset(0 0 14% 0 round 12px)", opacity: 0.35 },
-                { clipPath: "inset(0 0 0% 0 round 12px)", opacity: 1 },
-              ],
-              { duration: 1050, easing: ease },
-            );
-            continue;
-          }
-          play(
-            entry.target,
-            [
-              {
-                opacity: 0,
-                transform: "translateY(18px)",
-                filter: "blur(2px)",
-              },
-              { opacity: 1, transform: "translateY(0)", filter: "blur(0)" },
-            ],
-            {
-              duration: 760,
-              delay: Math.min(Math.max(index, 0) * 65, 180),
-              easing: ease,
-              fill: "backwards",
-            },
-          );
-          if (entry.target.matches(".section-heading")) {
-            entry.target
-              .querySelectorAll(".heading-line")
-              .forEach((line, lineIndex) => {
-                play(
-                  line,
-                  [
-                    { opacity: 0, transform: "translateY(18px)" },
-                    { opacity: 1, transform: "translateY(0)" },
-                  ],
-                  {
-                    duration: 850,
-                    delay: 90 + lineIndex * 120,
-                    easing: ease,
-                    fill: "backwards",
-                  },
-                );
-              });
-          }
+          entry.target.removeAttribute("data-reveal-pending");
+          reveal(entry.target);
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" },
+      { threshold: 0, rootMargin: "0px 0px -8% 0px" },
     );
 
     const ambient = new IntersectionObserver((entries) => {
@@ -147,13 +151,26 @@ export function MotionProvider({
       });
     });
 
-    function observe(root: Element) {
+    function observe(root: Element, animateVisible: boolean) {
       const targets = [
         ...(root.matches(revealSelector) ? [root] : []),
         ...Array.from(root.querySelectorAll(revealSelector)),
-      ];
-      targets.forEach((element) => {
-        if (!seen.has(element)) reveals.observe(element);
+      ].filter((element) => !seen.has(element) && !pending.has(element));
+      // Read every position first, then write, to avoid forced reflows.
+      const fold = window.innerHeight * 0.92;
+      const tops = targets.map((element) => {
+        const box = element.getBoundingClientRect();
+        return box.width || box.height ? box.top : -1;
+      });
+      targets.forEach((element, index) => {
+        if (tops[index] < fold) {
+          seen.add(element);
+          if (animateVisible && tops[index] >= 0) reveal(element);
+          return;
+        }
+        pending.add(element);
+        element.setAttribute("data-reveal-pending", "");
+        reveals.observe(element);
       });
       const scenes = [
         ...(root.matches(".hero,.architecture-visual,.contact-content")
@@ -170,76 +187,21 @@ export function MotionProvider({
         }
       });
     }
-    observe(document.body);
+    observe(document.body, false);
     function syncVisibility() {
       document.documentElement.dataset.pageVisible = String(!document.hidden);
     }
     syncVisibility();
     document.addEventListener("visibilitychange", syncVisibility);
 
-    const hero = document.querySelector<HTMLElement>(".hero");
-    if (hero && window.scrollY < 80) {
-      const selectors = [
-        ".hero-kicker",
-        ".hero h1",
-        ".hero-description",
-        ".hero-actions",
-      ];
-      selectors.forEach((selector, index) => {
-        const element = document.querySelector(selector);
-        if (element)
-          play(
-            element,
-            [
-              {
-                opacity: 0,
-                transform: "translateY(18px)",
-                filter: "blur(2px)",
-              },
-              { opacity: 1, transform: "translateY(0)", filter: "blur(0)" },
-            ],
-            {
-              duration: 950,
-              delay: 70 + index * 100,
-              easing: ease,
-              fill: "backwards",
-            },
-          );
-      });
-      const portrait = hero.querySelector(".hero-portrait img");
-      if (portrait)
-        play(portrait, [{ opacity: 0 }, { opacity: 1 }], {
-          duration: 1500,
-          easing: ease,
-        });
-    }
-
-    const intro = document.querySelector(".page-intro");
-    if (intro && window.scrollY < 120) {
-      Array.from(intro.children)
-        .slice(0, 4)
-        .forEach((element, index) => {
-          play(
-            element,
-            [
-              { opacity: 0, transform: "translateY(16px)" },
-              { opacity: 1, transform: "translateY(0)" },
-            ],
-            {
-              duration: 850,
-              delay: index * 90,
-              easing: ease,
-              fill: "backwards",
-            },
-          );
-        });
-    }
+    // The hero and page-intro entrances run in CSS from the first paint
+    // (see polish.css), so they cannot flash before JavaScript loads.
 
     // Register project cards mounted by filters and content mounted after navigation.
     const mutations = new MutationObserver((records) => {
       records.forEach((record) =>
         record.addedNodes.forEach((node) => {
-          if (node instanceof Element) observe(node);
+          if (node instanceof Element) observe(node, true);
         }),
       );
     });
@@ -251,6 +213,9 @@ export function MotionProvider({
       ambient.disconnect();
       mutations.disconnect();
       animations.forEach((animation) => animation.cancel());
+      pending.forEach((element) =>
+        element.removeAttribute("data-reveal-pending"),
+      );
       ambientElements.forEach((element) => {
         delete element.dataset.ambientActive;
       });
@@ -258,7 +223,7 @@ export function MotionProvider({
   }, [enabled, pathname]);
 
   function toggle() {
-    const next = !enabled;
+    const next = !(enabled ?? true);
     try {
       localStorage.setItem("mk-motion", next ? "on" : "off");
     } catch {
@@ -268,8 +233,8 @@ export function MotionProvider({
   }
 
   return (
-    <MotionContext.Provider value={enabled}>
-      <MotionLayer enabled={enabled} />
+    <MotionContext.Provider value={enabled === true}>
+      <MotionLayer enabled={enabled === true} />
       {children}
       <button
         className="motion-toggle"
@@ -282,13 +247,13 @@ export function MotionProvider({
               : "Animations follow your system’s reduced-motion preference"
             : undefined
         }
-        aria-pressed={enabled}
+        aria-pressed={enabled !== false}
         aria-label={
           reduced
             ? arabic
               ? "الحركة معطّلة حسب إعدادات الجهاز"
               : "Animations disabled by system preference"
-            : enabled
+            : enabled !== false
               ? arabic
                 ? "إيقاف الحركة"
                 : "Pause animations"
@@ -297,12 +262,12 @@ export function MotionProvider({
                 : "Enable animations"
         }
       >
-        <span aria-hidden="true">{enabled ? "Ⅱ" : "▷"}</span>{" "}
+        <span aria-hidden="true">{enabled !== false ? "Ⅱ" : "▷"}</span>{" "}
         {arabic
-          ? enabled
+          ? enabled !== false
             ? "الحركة مفعّلة"
             : "الحركة متوقفة"
-          : enabled
+          : enabled !== false
             ? "Motion on"
             : "Motion off"}
       </button>
