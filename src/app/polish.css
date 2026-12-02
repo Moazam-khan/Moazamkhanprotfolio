@@ -3,7 +3,7 @@
   --muted: #b2aca2;
   --line: #d5c4a91f;
   --surface-border: #d5c4a924;
-  --surface-radius: 22px;
+  --surface-radius: var(--radius-lg);
 }
 ::selection {
   background: #d2c1a5;
@@ -51,7 +51,7 @@ h3 {
     inset 0 1px 0 #ffffff05;
 }
 .project-window {
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
 }
 .project-copy p {
   max-width: 58ch;
@@ -77,7 +77,7 @@ h3 {
   max-width: 38ch;
 }
 .architecture-visual {
-  border-radius: 28px;
+  border-radius: var(--radius-xl);
   box-shadow: inset 0 1px 0 #ffffff05;
 }
 .expertise-list {
@@ -87,11 +87,11 @@ h3 {
 .expertise-item,
 .expertise-item:last-child {
   border: 1px solid var(--surface-border);
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
   background: #ffffff02;
   transition:
-    background 0.4s,
-    border-color 0.4s;
+    background var(--dur-base) var(--ease-soft),
+    border-color var(--dur-base) var(--ease-soft);
 }
 .expertise-item.is-expanded {
   background: #d2c1a508;
@@ -108,7 +108,7 @@ h3 {
   gap: 9px;
 }
 .tag-list li {
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border-color: #d5c4a92b;
   background: #d5c4a905;
   padding: 7px 13px;
@@ -117,14 +117,14 @@ h3 {
   padding-block: 38px;
 }
 .more-work a {
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   transition:
-    background 0.4s,
-    border-color 0.4s;
+    background var(--dur-base) var(--ease-soft),
+    border-color var(--dur-base) var(--ease-soft);
 }
 .contact-content {
   border-color: #d5c4a92b;
-  border-radius: 30px;
+  border-radius: var(--radius-xl);
   box-shadow:
     inset 0 1px 0 #ffffff08,
     0 20px 60px #0002;
@@ -135,7 +135,7 @@ h3 {
   min-height: 44px;
 }
 .filter-row button {
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 :where(a, button):focus-visible {
   outline: 2px solid var(--accent);
@@ -176,7 +176,7 @@ h3 {
   }
   .approach-grid article {
     padding: 26px 22px;
-    border-radius: 18px;
+    border-radius: var(--radius-lg);
   }
   .approach-grid h3 {
     margin-block: 20px 14px;
@@ -192,13 +192,13 @@ h3 {
     font-size: clamp(26px, 6.8vw, 34px);
   }
   .project-preview {
-    border-radius: 18px;
+    border-radius: var(--radius-lg);
   }
   .project-window {
-    border-radius: 9px;
+    border-radius: var(--radius-sm);
   }
   .contact-content {
-    border-radius: 22px;
+    border-radius: var(--radius-lg);
     padding-inline: 20px;
   }
   .tag-list li {
@@ -270,9 +270,9 @@ html[data-page-visible="false"] *::after {
 @media (hover: hover) and (pointer: fine) {
   html[data-motion="on"] .approach-grid article {
     transition:
-      transform 0.65s var(--ease-soft),
-      border-color 0.5s,
-      box-shadow 0.65s;
+      transform var(--dur-slow) var(--ease-soft),
+      border-color var(--dur-base) var(--ease-soft),
+      box-shadow var(--dur-slow) var(--ease-soft);
   }
   html[data-motion="on"] .approach-grid article:hover {
     transform: translateY(-5px);
@@ -281,8 +281,8 @@ html[data-page-visible="false"] *::after {
   }
   html[data-motion="on"] .more-work-thumbnail {
     transition:
-      transform 0.8s var(--ease-soft),
-      filter 0.6s;
+      transform var(--dur-slow) var(--ease-soft),
+      filter var(--dur-slow) var(--ease-soft);
   }
   html[data-motion="on"] .more-work a:hover .more-work-thumbnail {
     transform: scale(1.04);
@@ -508,7 +508,7 @@ html[data-page-visible="false"] *::after {
 .client-systems-grid li {
   padding: 6px 10px;
   border: 1px solid var(--surface-border);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: var(--muted);
   font: 11px/1.2 var(--sans);
   letter-spacing: .04em;
@@ -551,7 +551,7 @@ html[data-page-visible="false"] *::after {
   gap: 10px;
   padding: 10px 20px 10px 12px;
   border: 2px solid #ffffffd9;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: #25d366;
   color: #fff;
   font: 600 14px/1 var(--sans);
@@ -560,9 +560,9 @@ html[data-page-visible="false"] *::after {
     0 12px 32px #000a,
     0 0 0 6px #25d36633;
   transition:
-    transform 0.2s,
-    box-shadow 0.2s,
-    background 0.2s;
+    transform var(--dur-fast) var(--ease-soft),
+    box-shadow var(--dur-fast) var(--ease-soft),
+    background var(--dur-fast) var(--ease-soft);
 }
 .whatsapp-float svg {
   width: 28px;
