@@ -29,14 +29,9 @@ function whatsappAnchors(html) {
   );
 }
 
-// The site has one root layout per language and no shared root, so the static
-// export's 404 is Next's built-in fallback page, which renders without SiteDocument.
-const builtInNotFound = new Set(["404.html", join("404", "index.html")]);
-
 test("every page offers the floating WhatsApp button with a greeting in its own language", () => {
   for (const filename of htmlFiles(root)) {
     const page = relative(root, filename);
-    if (builtInNotFound.has(page)) continue;
     const html = readFileSync(filename, "utf8");
     const locale = /<html lang="ar"/.test(html) ? "ar" : "en";
     const floating = whatsappAnchors(html).filter(({ tag }) =>

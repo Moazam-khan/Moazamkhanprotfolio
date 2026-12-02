@@ -1,11 +1,16 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useMotionEnabled } from "./MotionProvider";
+import { useAmbientReady, useMotionEnabled } from "./MotionProvider";
 
-/** A bounded decorative canvas. No render loop when off-screen or motion is disabled. */
+/**
+ * A bounded decorative canvas. It mounts only after the page has loaded and
+ * gone idle, and never runs its loop off-screen or with motion disabled.
+ */
 export function ParticleField() {
-  const enabled = useMotionEnabled();
+  const motionEnabled = useMotionEnabled();
+  const ambientReady = useAmbientReady();
+  const enabled = motionEnabled && ambientReady;
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = ref.current;

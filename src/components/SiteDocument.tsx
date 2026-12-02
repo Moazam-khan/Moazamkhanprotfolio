@@ -15,10 +15,10 @@ import "@/app/arabic.css";
 
 const sans = localFont({
   src: [
-    { path: "../../public/fonts/sans-400.ttf", weight: "400" },
-    { path: "../../public/fonts/sans-500.ttf", weight: "500" },
-    { path: "../../public/fonts/sans-600.ttf", weight: "600" },
-    { path: "../../public/fonts/sans-700.ttf", weight: "700" },
+    { path: "../../public/fonts/sans-400.woff2", weight: "400" },
+    { path: "../../public/fonts/sans-500.woff2", weight: "500" },
+    { path: "../../public/fonts/sans-600.woff2", weight: "600" },
+    { path: "../../public/fonts/sans-700.woff2", weight: "700" },
   ],
   variable: "--font-sans",
   display: "swap",
@@ -26,12 +26,12 @@ const sans = localFont({
 const serif = localFont({
   src: [
     {
-      path: "../../public/fonts/serif-400.ttf",
+      path: "../../public/fonts/serif-400.woff2",
       weight: "400",
       style: "normal",
     },
     {
-      path: "../../public/fonts/serif-italic.ttf",
+      path: "../../public/fonts/serif-italic.woff2",
       weight: "400",
       style: "italic",
     },

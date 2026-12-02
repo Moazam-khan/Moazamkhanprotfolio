@@ -10,6 +10,19 @@ export function useMotionEnabled() {
   return useContext(MotionContext);
 }
 
+const AmbientContext = createContext(false);
+/**
+ * True once the page has loaded and the browser has been idle. Continuous,
+ * decorative motion (orbits, halos, particles) waits for this so it never
+ * competes with loading, hydration or the first interaction.
+ */
+export function useAmbientReady() {
+  return useContext(AmbientContext);
+}
+
+const ambientSelector = ".hero,.architecture-visual,.contact-content";
+const ambientSettleMs = 1200;
+
 export function MotionProvider({
   children,
   locale,
@@ -23,6 +36,29 @@ export function MotionProvider({
   // already applied it to <html>, so nothing is written before then.
   const [enabled, setEnabled] = useState<boolean | null>(null);
   const [reduced, setReduced] = useState(false);
+  const [ambientReady, setAmbientReady] = useState(false);
+
+  // Wait for the load event, a short settle period and an idle slot.
+  useEffect(() => {
+    let timer = 0;
+    let idle = 0;
+    function arm() {
+      timer = window.setTimeout(() => {
+        if ("requestIdleCallback" in window)
+          idle = window.requestIdleCallback(() => setAmbientReady(true), {
+            timeout: 2000,
+          });
+        else setAmbientReady(true);
+      }, ambientSettleMs);
+    }
+    if (document.readyState === "complete") arm();
+    else window.addEventListener("load", arm, { once: true });
+    return () => {
+      window.removeEventListener("load", arm);
+      window.clearTimeout(timer);
+      if (idle) window.cancelIdleCallback(idle);
+    };
+  }, []);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -58,7 +94,6 @@ export function MotionProvider({
     const animations = new Set<Animation>();
     const seen = new WeakSet<Element>();
     const pending = new Set<Element>();
-    const ambientElements = new Set<HTMLElement>();
     const ease = "cubic-bezier(0.22, 1, 0.36, 1)";
     const revealSelector =
       "[data-reveal],.section-label,.expertise-item,.foundation-grid > *, .prose > *, .case-chapters section,.more-work > a,.about-photo,.case-image,.project-image img";
@@ -143,14 +178,6 @@ export function MotionProvider({
       { threshold: 0, rootMargin: "0px 0px -8% 0px" },
     );
 
-    const ambient = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        (entry.target as HTMLElement).dataset.ambientActive = String(
-          entry.isIntersecting,
-        );
-      });
-    });
-
     function observe(root: Element, animateVisible: boolean) {
       const targets = [
         ...(root.matches(revealSelector) ? [root] : []),
@@ -171,20 +198,6 @@ export function MotionProvider({
         pending.add(element);
         element.setAttribute("data-reveal-pending", "");
         reveals.observe(element);
-      });
-      const scenes = [
-        ...(root.matches(".hero,.architecture-visual,.contact-content")
-          ? [root]
-          : []),
-        ...Array.from(
-          root.querySelectorAll(".hero,.architecture-visual,.contact-content"),
-        ),
-      ];
-      scenes.forEach((element) => {
-        if (!ambientElements.has(element as HTMLElement)) {
-          ambientElements.add(element as HTMLElement);
-          ambient.observe(element);
-        }
       });
     }
     observe(document.body, false);
@@ -210,17 +223,54 @@ export function MotionProvider({
       document.removeEventListener("visibilitychange", syncVisibility);
       delete document.documentElement.dataset.pageVisible;
       reveals.disconnect();
-      ambient.disconnect();
       mutations.disconnect();
       animations.forEach((animation) => animation.cancel());
       pending.forEach((element) =>
         element.removeAttribute("data-reveal-pending"),
       );
-      ambientElements.forEach((element) => {
+    };
+  }, [enabled, pathname]);
+
+  // Ambient scenes only run while on screen, and only once the page is ready.
+  // CSS keeps their animations paused until data-ambient-active="true".
+  useEffect(() => {
+    if (!enabled || !ambientReady || !("IntersectionObserver" in window))
+      return;
+    const scenes = new Set<HTMLElement>();
+    const ambient = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        (entry.target as HTMLElement).dataset.ambientActive = String(
+          entry.isIntersecting,
+        );
+      });
+    });
+    function watch(root: Element) {
+      [
+        ...(root.matches(ambientSelector) ? [root] : []),
+        ...Array.from(root.querySelectorAll(ambientSelector)),
+      ].forEach((element) => {
+        if (scenes.has(element as HTMLElement)) return;
+        scenes.add(element as HTMLElement);
+        ambient.observe(element);
+      });
+    }
+    watch(document.body);
+    const mutations = new MutationObserver((records) => {
+      records.forEach((record) =>
+        record.addedNodes.forEach((node) => {
+          if (node instanceof Element) watch(node);
+        }),
+      );
+    });
+    mutations.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      ambient.disconnect();
+      mutations.disconnect();
+      scenes.forEach((element) => {
         delete element.dataset.ambientActive;
       });
     };
-  }, [enabled, pathname]);
+  }, [enabled, ambientReady, pathname]);
 
   function toggle() {
     const next = !(enabled ?? true);
@@ -234,8 +284,10 @@ export function MotionProvider({
 
   return (
     <MotionContext.Provider value={enabled === true}>
-      <MotionLayer enabled={enabled === true} />
-      {children}
+      <AmbientContext.Provider value={ambientReady}>
+        <MotionLayer enabled={enabled === true} />
+        {children}
+      </AmbientContext.Provider>
       <button
         className="motion-toggle"
         onClick={toggle}

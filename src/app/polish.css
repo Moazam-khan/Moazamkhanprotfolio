@@ -686,3 +686,17 @@ html[data-motion="on"] .page-intro > :nth-child(4) {
 html[data-motion="on"] .hero-portrait img {
   animation: mk-fade 1.5s var(--ease-soft) backwards;
 }
+
+/* 404 */
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.not-found > .not-found-ar {
+  margin: 48px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  max-width: 500px;
+  text-align: start;
+}
