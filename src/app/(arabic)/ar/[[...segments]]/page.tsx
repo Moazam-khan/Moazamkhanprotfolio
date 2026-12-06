@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import { WritingList, writingCopy } from "@/components/WritingList";
 import { Arrow, WhatsApp } from "@/components/Icon";
 import { ParticleField } from "@/components/ParticleField";
+import { Publications } from "@/components/Publications";
 import {
   arabicCategories,
   arabicProjects,
@@ -504,6 +505,10 @@ export default async function ArabicPage({ params }: Props) {
               <li>المرحلة التمهيدية للهندسة، TWPSAC في أبوت آباد</li>
               <li>المرحلة الثانوية، APSACS في ريسالبور</li>
             </ul>
+          </section>
+          <section className="arabic-content" id="publications" data-reveal>
+            <h2>البحث العلمي والمنشورات</h2>
+            <Publications locale="ar" headingLevel={3} />
           </section>
           <section className="arabic-content" data-reveal>
             <h2>الشهادات</h2>

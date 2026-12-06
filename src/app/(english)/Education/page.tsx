@@ -1,12 +1,13 @@
 import { PageIntro } from "@/components/PageIntro";
 import { Expertise } from "@/components/Expertise";
 import { ContactSection } from "@/components/ContactSection";
+import { Publications } from "@/components/Publications";
 import { education, certifications, achievements } from "@/data/profile";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata(
-  "Education & capabilities",
-  "Computer Systems Engineering, full stack development capabilities, Cisco networking, and web development certifications.",
+  "Education & research",
+  "Computer Systems Engineering, a peer-reviewed deep learning paper on potato leaf disease classification, Cisco networking and web development certifications.",
   "/Education/",
 );
 export default function EducationPage() {
@@ -30,8 +31,12 @@ export default function EducationPage() {
             ))}
           </div>
         </section>
+        <section className="detail-section" id="publications">
+          <span className="eyebrow">02 / Research & publications</span>
+          <Publications />
+        </section>
         <section className="detail-section">
-          <span className="eyebrow">02 / Certifications</span>
+          <span className="eyebrow">03 / Certifications</span>
           <ul className="certification-list">
             {certifications.map((item) => (
               <li key={item}>{item}</li>
@@ -39,11 +44,11 @@ export default function EducationPage() {
           </ul>
         </section>
         <section className="detail-section">
-          <span className="eyebrow">03 / Technical capabilities</span>
+          <span className="eyebrow">04 / Technical capabilities</span>
           <Expertise />
         </section>
         <section className="detail-section">
-          <span className="eyebrow">04 / Beyond the code</span>
+          <span className="eyebrow">05 / Beyond the code</span>
           <div>
             {achievements.map((item) => (
               <article className="education-item" key={item.title}>

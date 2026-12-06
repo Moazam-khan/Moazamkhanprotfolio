@@ -125,6 +125,34 @@ export const education = [
   { institution: "APSACS Risalpur Cantt", qualification: "Matriculation" },
 ] as const;
 
+/** Peer-reviewed work. Citation details are copied from the publisher's page. */
+export const publications = [
+  {
+    title:
+      "A Comprehensive Study of Deep Learning Models for Potato Leaf Blight Disease Classification",
+    authors: ["Moazam Khan", "Muhammad Uzair", "Muhammad Faizan", "Essa Khan"],
+    journal:
+      "International Journal of Advanced Natural Sciences and Engineering Researches",
+    journalShort: "IJANSER",
+    volume: "9",
+    issue: "8",
+    pages: "270–278",
+    datePublished: "2025-09-06",
+    url: "https://as-proceeding.com/index.php/ijanser/article/view/2805",
+    pdf: "https://as-proceeding.com/index.php/ijanser/article/view/2805/2672",
+    summary:
+      "Classifies potato leaves as healthy, early blight or late blight. A custom CNN reached 98.04% accuracy; a fine-tuned DenseNet169 reached 99.92%.",
+    summaryAr:
+      "يصنّف أوراق البطاطس إلى سليمة أو مصابة باللفحة المبكرة أو المتأخرة. حقق نموذج CNN مخصص دقة ٩٨٫٠٤٪، وحقق نموذج DenseNet169 المدرّب مسبقًا دقة ٩٩٫٩٢٪.",
+    keywords: [
+      "Deep learning",
+      "CNN",
+      "DenseNet169",
+      "Plant disease classification",
+    ],
+  },
+] as const;
+
 export const certifications = [
   "CCNA: Introduction to Networks — Cisco Networking Academy, 2025",
   "CCNA: Switching, Routing, and Wireless Essentials — Cisco Networking Academy, 2025",
