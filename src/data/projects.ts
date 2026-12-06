@@ -108,6 +108,28 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "feelgari-sculptures",
+    title: "Feelgari Sculptures",
+    image: "/images/feelgari.webp",
+    url: "https://www.feelgarisculpture.com/",
+    category: "Business",
+    status: "Published project",
+    eyebrow: "SCULPTURE STUDIO WEBSITE · RIYADH",
+    summary:
+      "An image-led website for a Riyadh studio creating bespoke sculptures for hotels, malls, villas, and public spaces.",
+    context:
+      "Feelgari has designed and installed sculptures since 2009. The studio needed a website that lets the work speak first and turns interest from developers, hotels, and designers into project enquiries.",
+    contribution:
+      "Built the company website as a full stack developer at Feelgari in Riyadh, and own it in production: domain, hosting, security, uptime monitoring, and the Google Business Profile.",
+    features: [
+      "Artwork galleries for indoor and outdoor pieces",
+      "Collections by space: hotels, malls, villas, parks, fountains",
+      "Quote enquiries through a contact form and WhatsApp",
+      "Domain, hosting, and uptime managed in production",
+    ],
+    stack: ["Next.js", "Hosting & DNS", "Uptime monitoring"],
+  },
+  {
     slug: "own-it-digital",
     title: "Own It Digital",
     image: "/images/own.webp",

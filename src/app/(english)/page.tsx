@@ -261,6 +261,12 @@ export default function Home() {
               text: "Enterprise web applications, API integrations, ZATCA e-invoicing, and performance optimization for business operations.",
             },
             {
+              company: "Feelgari Sculptures",
+              role: "Full Stack Developer",
+              location: "Riyadh, Saudi Arabia",
+              text: "Built the company website for a bespoke sculpture studio, and run both production sites: hosting, security, and uptime.",
+            },
+            {
               company: "ERPNext & AI automation",
               role: "ERP Customization & Integration",
               location: "Project work",

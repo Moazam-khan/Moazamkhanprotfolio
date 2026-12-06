@@ -69,21 +69,23 @@ export const experiences = [
     ],
   },
   {
-    company: "Feegari",
+    company: "Feelgari Sculptures",
     location: "Riyadh, Saudi Arabia",
     role: "Full Stack Developer",
     type: "Full-time",
-    website: "feelgari.com, feelgarisculpture.com",
+    website: "feelgarisculpture.com, feelgari.com",
     description:
-      "Managed two production websites end-to-end, including domain configuration, hosting infrastructure, and system security. Maintained uptime monitoring and routine technical operations, ensuring continuity for customer-facing platforms. Administered Google Business Profile and supporting digital-presence assets for brand visibility.",
+      "Built the company website at feelgarisculpture.com for a Riyadh studio that designs bespoke sculptures for hotels, malls, villas, and public spaces, with artwork galleries, collections by space, and quote enquiries through a contact form and WhatsApp. Manage both production websites end-to-end, including domain configuration, hosting infrastructure, and system security. Maintain uptime monitoring and routine technical operations, and administer the Google Business Profile and supporting digital-presence assets.",
     technologies: [
       "Next.js",
+      "Website development",
       "Hosting & DNS",
       "System Security",
       "Uptime Monitoring",
       "Google Business Profile",
     ],
     highlights: [
+      "Company Website Build",
       "End-to-End Site Ownership",
       "Infrastructure & Security",
       "Uptime Monitoring",
@@ -92,7 +94,7 @@ export const experiences = [
   },
   {
     company: "Freelance — Full Stack Developer",
-    location: "Pakistan / ",
+    location: "Pakistan",
     role: "Full Stack Developer",
     type: "Freelance",
     description:
@@ -116,7 +118,7 @@ export const experiences = [
   },
   {
     company: "Gems and Minerals Paradise",
-    location: "Thailand ",
+    location: "Thailand",
     role: "Full-Stack Web Developer",
     type: "Freelance",
     website: "gemsandmineralsparadise-frontend-one.vercel.app",
@@ -144,7 +146,7 @@ export const experiences = [
   },
   {
     company: "HAG",
-    location: "UAE ",
+    location: "UAE",
     role: "Full-Stack Web Developer",
     type: "Freelance",
     website: "hag.ae",
@@ -170,7 +172,7 @@ export const experiences = [
   },
   {
     company: "Own It Digital",
-    location: "United Kingdom ",
+    location: "United Kingdom",
     role: "Full-Stack Web Developer",
     type: "Freelance",
     website: "ownitdigital.co.uk",
@@ -198,7 +200,7 @@ export const experiences = [
   },
   {
     company: "UJ Easy Life",
-    location: "Dubai, UAE ",
+    location: "Dubai, UAE",
     role: "Full-Stack Web Developer",
     type: "Freelance",
     website: "ujeasylife.com",
