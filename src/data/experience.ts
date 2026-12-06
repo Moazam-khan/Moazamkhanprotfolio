@@ -29,15 +29,19 @@ export const experiences = [
     role: "ERPNext Developer & AI Integration",
     type: "Project work",
     description:
-      "Customized ERPNext for business requirements and deployed it to servers. Integrated Ollama and OpenAI to create invoices from natural-language commands. The work connects ERP customization, AI integration, and deployment to support business workflows.",
+      "Customized ERPNext for business requirements and deployed it to servers. For GrivotERP (work.grivot.sa), an Arabic-first ERPNext system for a Saudi company, built the upgrade-safe custom Frappe app grivoterp in Python, customized the HR module to the client's processes, set up ZATCA e-invoicing, and deployed through a GitHub Actions CI/CD pipeline to a production VPS. Integrated Ollama and OpenAI to create invoices from natural-language commands.",
     technologies: [
       "ERPNext",
+      "Frappe (Python)",
+      "GitHub Actions",
+      "ZATCA",
       "Ollama",
       "OpenAI",
       "Server deployment",
       "Invoice automation",
     ],
     highlights: [
+      "GrivotERP custom HRM",
       "ERP customization",
       "Command-based invoice creation",
       "AI integration",

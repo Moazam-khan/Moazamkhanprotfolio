@@ -79,6 +79,29 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "grivot-erp",
+    title: "GrivotERP",
+    image: "/images/grivot-erp.webp",
+    url: "https://work.grivot.sa/",
+    category: "Platforms",
+    status: "Client project",
+    eyebrow: "ARABIC ERPNEXT & CUSTOM HRM",
+    summary:
+      "An Arabic-first ERPNext system for a Saudi company, with a custom HR module built so ERPNext updates never break it.",
+    context:
+      "Grivot needed one system for accounting, inventory, HR and payroll, and CRM, working in Arabic first and compliant with ZATCA e-invoicing, without forking ERPNext and losing the ability to upgrade.",
+    contribution:
+      "Built the custom Frappe app grivoterp in Python, keeping every customization out of ERPNext's core apps so future upgrades stay safe. Customized the HR module to implement the client's own HR processes, delivered Arabic-first RTL localization, set up ZATCA e-invoicing, and built a GitHub Actions pipeline that deploys to the production VPS I manage.",
+    features: [
+      "Custom HRM implemented around the client's processes",
+      "Arabic-first RTL across accounting, inventory, HR & payroll, and CRM",
+      "ZATCA e-invoicing",
+      "Update-proof by design: every change lives in a separate custom app (grivoterp), never in ERPNext core",
+      "GitHub Actions CI/CD to a production VPS",
+    ],
+    stack: ["ERPNext", "Frappe (Python)", "GitHub Actions", "ZATCA", "VPS"],
+  },
+  {
     slug: "gems-and-minerals-paradise",
     title: "Gems & Minerals Paradise",
     image: "/images/gem.webp",

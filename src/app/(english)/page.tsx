@@ -270,7 +270,7 @@ export default function Home() {
               company: "ERPNext & AI automation",
               role: "ERP Customization & Integration",
               location: "Project work",
-              text: "Customized ERPNext, deployed it to servers, and integrated Ollama and OpenAI to create invoices from natural-language commands.",
+              text: "GrivotERP: an Arabic-first ERPNext system with a custom HR module for a Saudi company. Also integrated Ollama and OpenAI to create invoices from natural-language commands.",
             },
             {
               company: "Independent work",
