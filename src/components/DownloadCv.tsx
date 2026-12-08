@@ -2,7 +2,7 @@ import { Arrow } from "./Icon";
 
 /** Google Drive's direct-download address for the English CV. */
 const cvHref =
-  "https://drive.google.com/uc?export=download&id=1sT1WYO58cBE0xpgeHUBr9EnPy8-ix6ne";
+  "https://drive.google.com/uc?export=download&id=11MvS0hH9T819zmnkSw7KhiR9I6hEAbTR";
 
 export function DownloadCv({
   className = "text-link",
