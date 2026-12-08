@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 
 const page = (route) =>
@@ -45,4 +45,19 @@ test("every Arabic project shows a status", () => {
 test("immigration details stay off the public site", () => {
   for (const route of ["", "about", "Experience", "Contact", "ar", "ar/about"])
     assert.doesNotMatch(page(route), /iqama|إقامة/i, route);
+});
+
+test("the project count on the site matches the published project pages", () => {
+  const count = readdirSync(resolve("out/work"), {
+    withFileTypes: true,
+  }).filter((entry) => entry.isDirectory()).length;
+  const text = (route) =>
+    page(route)
+      .replace(/<!-- -->/g, "")
+      .replace(/\s+/g, " ");
+  const arabicCount = new Intl.NumberFormat("ar-EG").format(count);
+  assert.ok(text("").includes(`4+ years and ${count} projects`));
+  assert.ok(text("about").includes(`experience, ${count} projects`));
+  for (const route of ["ar", "ar/about"])
+    assert.ok(text(route).includes(`${arabicCount} مشروعًا`), route);
 });

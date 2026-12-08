@@ -2,6 +2,7 @@ import Image from "next/image";
 import { PageIntro } from "@/components/PageIntro";
 import { ContactSection } from "@/components/ContactSection";
 import { profile } from "@/data/profile";
+import { projects } from "@/data/projects";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata(
@@ -41,8 +42,8 @@ export default function AboutPage() {
               Today, I build web applications across the frontend, backend, and
               the integrations that connect them. I also design custom software
               solutions and develop mobile applications, with 4+ years of
-              experience and clients in Saudi Arabia, the UAE, the UK, and
-              Thailand.
+              experience, {projects.length} projects, and clients in Saudi
+              Arabia, the UAE, the UK, and Thailand.
             </p>
             <p>
               My work includes marketplaces, service booking platforms, legal

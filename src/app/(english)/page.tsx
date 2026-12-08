@@ -183,9 +183,10 @@ export default function Home() {
               web applications.
             </p>
             <p>
-              My work spans SaaS products, ERPNext customization, AI automation,
-              and mobile applications. I care about how a product looks, how it
-              works, and what it makes possible.
+              Across 4+ years and {projects.length} projects, my work spans SaaS
+              products, ERPNext customization, AI automation, and mobile
+              applications. I care about how a product looks, how it works, and
+              what it makes possible.
             </p>
             <Link href="/about/" className="text-link">
               More about me <Arrow />

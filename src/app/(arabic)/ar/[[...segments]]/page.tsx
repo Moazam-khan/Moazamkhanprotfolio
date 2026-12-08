@@ -21,6 +21,9 @@ import { portfolioSections } from "@/lib/locales";
 import { arabicDescription, skills, experience } from "@/data/profile.ar";
 
 type Props = { params: Promise<{ segments?: string[] }> };
+const projectCount = new Intl.NumberFormat("ar-EG").format(
+  arabicProjects.length,
+);
 const titles = {
   writing: writingCopy.ar.title,
   work: "معرض الأعمال",
@@ -254,7 +257,7 @@ function Home() {
           </div>
         </div>
         <Link className="text-link" href="/ar/work/">
-          تصفح جميع المشاريع <Arrow />
+          تصفح جميع المشاريع ({projectCount}) <Arrow />
         </Link>
       </section>
       <section id="about" className="container section-space">
@@ -268,7 +271,8 @@ function Home() {
           <p>
             أنا معظم خان، مهندس برمجيات متكامل وخريج هندسة أنظمة الحاسوب. أعمل
             في الرياض وأربط الواجهات بواجهات البرمجة وقواعد البيانات والبنية
-            التحتية للنشر.
+            التحتية للنشر. عملت على {projectCount} مشروعًا خلال أكثر من أربع
+            سنوات.
           </p>
           <Link className="text-link" href="/ar/about/">
             المزيد عني <Arrow />
@@ -485,9 +489,10 @@ export default async function ArabicPage({ params }: Props) {
                   لأتمتة إنشاء الفواتير.
                 </p>
                 <p>
-                  لدي خبرة تتجاوز أربع سنوات. نفذت المرحلة الثانية من الفوترة
-                  الإلكترونية لثلاث شركات، وبنيت مساعدًا قانونيًا بالذكاء
-                  الاصطناعي يحلل أكثر من ٥٠٠ مستند PDF للمحامين.
+                  لدي خبرة تتجاوز أربع سنوات عملت خلالها على {projectCount}{" "}
+                  مشروعًا. نفذت المرحلة الثانية من الفوترة الإلكترونية لثلاث
+                  شركات، وبنيت مساعدًا قانونيًا بالذكاء الاصطناعي يحلل أكثر من
+                  ٥٠٠ مستند PDF للمحامين.
                 </p>
                 <p>
                   تشمل خبرتي أيضًا الاستضافة وإدارة النطاقات وتحسين ظهور المواقع
