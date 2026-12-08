@@ -756,3 +756,11 @@ html[dir="rtl"] .publication-title a {
 .arabic-content > .publication-list {
   margin-top: 28px;
 }
+.contact-email {
+  margin-top: 22px;
+  text-transform: none;
+}
+.footer-links {
+  flex-wrap: wrap;
+  row-gap: 14px;
+}

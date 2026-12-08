@@ -10,12 +10,14 @@ const arabicDigits = (value: string) =>
 const copy = {
   en: {
     published: "Published",
+    presented: (p: Publication) => `Presented at ${p.presentedAt}`,
     read: "Read the paper",
     pdf: "PDF",
     vol: (p: Publication) => `Vol. ${p.volume}, No. ${p.issue}, pp. ${p.pages}`,
   },
   ar: {
     published: "نُشر في",
+    presented: (p: Publication) => `عُرض في ${p.presentedAtAr}`,
     read: "قراءة البحث",
     pdf: "PDF",
     vol: (p: Publication) =>
@@ -112,6 +114,7 @@ export function Publications({
             </em>{" "}
             ({p.journalShort}), {t.vol(p)}
           </p>
+          <p className="publication-venue">{t.presented(p)}</p>
           <p className="publication-summary">
             {locale === "ar" ? p.summaryAr : p.summary}
           </p>

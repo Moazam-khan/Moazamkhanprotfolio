@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata(
   "Education & research",
-  "Computer Systems Engineering, a peer-reviewed deep learning paper on potato leaf disease classification, Cisco networking and web development certifications.",
+  "Computer Systems Engineering, a published deep learning paper on potato leaf disease classification, Cisco networking and web development certifications.",
   "/Education/",
 );
 export default function EducationPage() {

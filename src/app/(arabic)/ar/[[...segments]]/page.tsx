@@ -100,6 +100,9 @@ function Contact() {
             تواصل معي عبر LinkedIn <Arrow />
           </a>
         </div>
+        <a className="text-link contact-email" href={`mailto:${profile.email}`}>
+          <bdi dir="ltr">{profile.email}</bdi> <Arrow />
+        </a>
         <p>
           أخبرني بما تحتاجه، سواء كان تطبيقًا أو منصة SaaS أو نظامًا مخصصًا
           لأعمالك.
@@ -314,14 +317,17 @@ function Home() {
 function ExperienceList({
   entries,
 }: {
-  entries: readonly (readonly [string, string])[];
+  entries: readonly (readonly [string, string, string?])[];
 }) {
   return (
     <div className="experience-list arabic-content">
-      {entries.map(([title, description], index) => (
+      {entries.map(([title, description, period], index) => (
         <article key={title} data-reveal>
           <span className="eyebrow experience-number">{index + 1}</span>
-          <h3>{title}</h3>
+          <div>
+            <h3>{title}</h3>
+            {period && <span className="eyebrow muted">{period}</span>}
+          </div>
           <p>{description}</p>
         </article>
       ))}
@@ -474,6 +480,11 @@ export default async function ArabicPage({ params }: Props) {
                   لأتمتة إنشاء الفواتير.
                 </p>
                 <p>
+                  لدي خبرة تتجاوز أربع سنوات. نفذت المرحلة الثانية من الفوترة
+                  الإلكترونية لثلاث شركات، وبنيت مساعدًا قانونيًا بالذكاء
+                  الاصطناعي يحلل أكثر من ٥٠٠ مستند PDF للمحامين.
+                </p>
+                <p>
                   تشمل خبرتي أيضًا الاستضافة وإدارة النطاقات وتحسين ظهور المواقع
                   في البحث.
                 </p>
@@ -500,7 +511,7 @@ export default async function ArabicPage({ params }: Props) {
             <ul>
               <li>
                 بكالوريوس العلوم في هندسة أنظمة الحاسوب، جامعة الهندسة والتقنية
-                في بيشاور
+                في بيشاور، برنامج هندسي متوافق مع اتفاقية واشنطن
               </li>
               <li>المرحلة التمهيدية للهندسة، TWPSAC في أبوت آباد</li>
               <li>المرحلة الثانوية، APSACS في ريسالبور</li>

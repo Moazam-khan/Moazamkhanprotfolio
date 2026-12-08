@@ -47,6 +47,9 @@ export function ContactSection() {
             Contact me on LinkedIn <Arrow />
           </a>
         </div>
+        <a className="text-link contact-email" href={`mailto:${profile.email}`}>
+          {profile.email} <Arrow />
+        </a>
         <p>
           SaaS products, ERPNext, AI automation, or a custom mobile application.
           <br />

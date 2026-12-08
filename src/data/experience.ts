@@ -1,27 +1,45 @@
-export const experiences = [
+export type Experience = {
+  company: string;
+  location: string;
+  role: string;
+  type: string;
+  /** Shown on the page. Omitted for work without confirmed dates. */
+  period?: string;
+  website?: string;
+  description: string;
+  technologies: string[];
+  highlights: string[];
+};
+
+export const experiences: Experience[] = [
   {
-    company: "Adhali Law",
-    location: "Saudi Arabia",
-    role: "Full Stack Developer",
-    type: "Project work",
-    website: "adhalilaw.com/site/",
+    company: "BI Technology (B-IT)",
+    location: "Riyadh, Saudi Arabia",
+    role: "Full Stack Engineer",
+    type: "Full-time",
+    website: "www.b-it.co",
     description:
-      "Provided website hosting and migrated the company’s website, company data, and business email services to GoDaddy. Also developed a custom lawyer management system to support the firm’s operations.",
+      "Implemented ZATCA Phase 2 (Fatoora) e-invoicing end to end for three companies: CSID onboarding, UBL 2.1 XML, invoice signing, QR codes, and the clearance and reporting APIs. Compliance is built into sales and accounting workflows, so invoices are compliant the moment they are issued. Built a RAG-powered AI legal assistant with OpenAI for Qadwan (qadwan.com), B-IT’s SaaS platform for law firms, with case and document analysis across 500+ legal PDFs. Develop full stack enterprise and SaaS applications from database design to production release, integrate third-party APIs, and deliver bilingual Arabic and English interfaces with full RTL support.",
     technologies: [
-      "GoDaddy",
-      "Website hosting",
-      "Website migration",
-      "Data migration",
-      "Email migration",
-      "Custom software development",
+      "React.js",
+      "Next.js",
+      "Node.js",
+      "REST APIs",
+      "ZATCA Phase 2",
+      "UBL 2.1",
+      "OpenAI",
+      "RAG",
+      "Arabic/RTL",
+      "Technical SEO",
+      "Core Web Vitals",
     ],
     highlights: [
-      "Website hosting",
-      "Company-wide migration",
-      "Website and data transfer",
-      "Business email migration",
-      "Lawyer management system",
+      "ZATCA Phase 2 for three companies",
+      "AI legal assistant",
+      "Enterprise & SaaS applications",
+      "API integrations",
     ],
+    period: "Dec 2025 – Present",
   },
   {
     company: "ERPNext customization & AI integration",
@@ -49,40 +67,18 @@ export const experiences = [
     ],
   },
   {
-    company: "B-IT Solutions",
-    location: "Riyadh, Saudi Arabia",
-    role: "Full Stack Developer",
-    type: "Full-time",
-    website: "www.b-it.co",
-    description:
-      "Developing scalable enterprise web applications using React.js, Next.js, and Node.js for clients in logistics and business operations. Implementing ZATCA-compliant e-invoicing integration in line with Saudi regulatory requirements, contributing to systems that handle live financial data. Integrating third-party REST APIs to automate workflows and improve data reliability across distributed services. Applying technical SEO and Core Web Vitals optimization, improving search visibility and measured page-performance metrics for enterprise clients.",
-    technologies: [
-      "React.js",
-      "Next.js",
-      "Node.js",
-      "REST APIs",
-      "ZATCA E-Invoicing",
-      "Technical SEO",
-      "Core Web Vitals",
-    ],
-    highlights: [
-      "Enterprise Web Apps",
-      "ZATCA Compliance",
-      "API Integrations",
-      "SEO & Performance Optimization",
-    ],
-  },
-  {
     company: "Feelgari Sculptures",
     location: "Riyadh, Saudi Arabia",
-    role: "Full Stack Developer",
+    role: "Software Engineer",
     type: "Full-time",
     website: "feelgarisculpture.com, feelgari.com",
     description:
-      "Built the company website at feelgarisculpture.com for a Riyadh studio that designs bespoke sculptures for hotels, malls, villas, and public spaces, with artwork galleries, collections by space, and quote enquiries through a contact form and WhatsApp. Manage both production websites end-to-end, including domain configuration, hosting infrastructure, and system security. Maintain uptime monitoring and routine technical operations, and administer the Google Business Profile and supporting digital-presence assets.",
+      "Built the company website at feelgarisculpture.com with Next.js for a Riyadh studio that designs bespoke sculptures, with artwork galleries, collections by space, and quote enquiries through a contact form and WhatsApp. Provided digital solutions including the logo, social media setup, and UGC ads. Managed domain configuration, hosting, security, and uptime, along with the Google Business Profile.",
     technologies: [
       "Next.js",
       "Website development",
+      "Logo & social media",
+      "UGC ads",
       "Hosting & DNS",
       "System Security",
       "Uptime Monitoring",
@@ -95,14 +91,42 @@ export const experiences = [
       "Uptime Monitoring",
       "Digital Presence",
     ],
+    period: "Nov 2025",
+  },
+  {
+    company: "Selsla Technology",
+    location: "Riyadh, Saudi Arabia",
+    role: "Full Stack Developer",
+    type: "Full-time",
+    website: "www.selsla.net",
+    description:
+      "Developed and maintained a school portal serving administrators, teachers, and parents; integrated third-party APIs and contributed to UI/UX improvements that increased platform usability. Also built reusable UI components and a secure admin dashboard for legal service platforms (Lawyer Login Portal at rawdhat.com/login and Legal Services Platform at alaqeel.hadnat.site), implementing custom API endpoints and Multer-based file uploads. Collaborated within a small engineering team to deliver features under tight schedules.",
+    technologies: [
+      "Next.js",
+      "Express",
+      "MongoDB",
+      "MySQL",
+      "Prisma",
+      "Sequelize",
+      "Multer",
+      "REST APIs",
+    ],
+    highlights: [
+      "School Portal",
+      "Admin Dashboard",
+      "API Development",
+      "File Uploads",
+      "UI/UX Improvements",
+    ],
+    period: "Jan 2024 – May 2025",
   },
   {
     company: "Freelance — Full Stack Developer",
-    location: "Pakistan",
+    location: "Clients in KSA, UAE, UK & Thailand",
     role: "Full Stack Developer",
     type: "Freelance",
     description:
-      "Built and deployed responsive web applications for small businesses and individual clients using React and modern JavaScript frameworks. Designed and integrated REST APIs supporting dynamic content, authentication, and scalable client functionality. Managed hosting, domain configuration, and on-page SEO for production deployments. Delivered projects include: HAG (hag.ae), SAF Automation LLC (safautmationllc.com), Gems and Minerals Paradise — in progress (gemsandmineralsparadise-frontend-one.vercel.app), Own It Digital (ownitdigital.co.uk), Whippy Brothers (whippybrothers.uk), UJ Easy Life (ujeasylife.com), and the Moazam Khan Portfolio.",
+      "Designed and built bilingual ERP and accounting features for Valeurx (hisabvaleurx.com), a Saudi accounting SaaS, including ZATCA Phase 2 workflows and AI-assisted features. Built and deployed responsive web applications for small businesses and individual clients using React and modern JavaScript frameworks. Designed and integrated REST APIs supporting dynamic content, authentication, and scalable client functionality. Managed hosting, domain configuration, and on-page SEO for production deployments. Delivered projects include: HAG (hag.ae), SAF Automation LLC (safautmationllc.com), Gems and Minerals Paradise — in progress (gemsandmineralsparadise-frontend-one.vercel.app), Own It Digital (ownitdigital.co.uk), Whippy Brothers (whippybrothers.uk), UJ Easy Life (ujeasylife.com), and the Moazam Khan Portfolio.",
     technologies: [
       "React",
       "Next.js",
@@ -121,6 +145,30 @@ export const experiences = [
     ],
   },
   {
+    company: "Adhali Law",
+    location: "Saudi Arabia",
+    role: "Full Stack Developer",
+    type: "Project work",
+    website: "adhalilaw.com/site/",
+    description:
+      "Provided website hosting and migrated the company’s website, company data, and business email services to GoDaddy. Also developed a custom lawyer management system to support the firm’s operations.",
+    technologies: [
+      "GoDaddy",
+      "Website hosting",
+      "Website migration",
+      "Data migration",
+      "Email migration",
+      "Custom software development",
+    ],
+    highlights: [
+      "Website hosting",
+      "Company-wide migration",
+      "Website and data transfer",
+      "Business email migration",
+      "Lawyer management system",
+    ],
+  },
+  {
     company: "Gems and Minerals Paradise",
     location: "Thailand",
     role: "Full-Stack Web Developer",
@@ -130,10 +178,15 @@ export const experiences = [
       "Developing (in progress) a full-featured multi-currency online marketplace at gemsandmineralsparadise-frontend-one.vercel.app for gems, minerals, crystals, and related products. Built with modern full-stack technologies, including vendor dashboards, inventory management, a comprehensive admin panel, integrated AI support powered by GPT-4, and secure payment gateways via Stripe and PayPal.",
     technologies: [
       "Next.js",
+      "Express.js",
+      "PostgreSQL",
+      "Prisma",
       "Tailwind CSS",
       "Supabase",
+      "Cloudflare R2, Images & Stream",
       "Resend",
       "Vercel",
+      "Contabo VPS",
       "Stripe",
       "PayPal",
       "GPT-4 (AI integration)",
@@ -214,34 +267,20 @@ export const experiences = [
     highlights: ["Booking System", "Responsive Design", "Email Notifications"],
   },
   {
-    company: "Selsla Technology",
-    location: "Riyadh, Saudi Arabia",
-    role: "Full Stack Developer",
-    type: "Full-time",
-    website: "www.selsla.net",
+    company: "Wrapify Solutions",
+    location: "Saudi Arabia & MENA",
+    role: "Chief Partnership Officer",
+    type: "Part-time",
+    period: "Dec 2025 – Mar 2026",
     description:
-      "Developed and maintained a school portal serving administrators, teachers, and parents; integrated third-party APIs and contributed to UI/UX improvements that increased platform usability. Also built reusable UI components and a secure admin dashboard for legal service platforms (Lawyer Login Portal at rawdhat.com/login and Legal Services Platform at alaqeel.hadnat.site), implementing custom API endpoints and Multer-based file uploads. Collaborated within a small engineering team to deliver features under tight schedules.",
-    technologies: [
-      "Next.js",
-      "Express",
-      "MongoDB",
-      "MySQL",
-      "Prisma",
-      "Multer",
-      "REST APIs",
-    ],
-    highlights: [
-      "School Portal",
-      "Admin Dashboard",
-      "API Development",
-      "File Uploads",
-      "UI/UX Improvements",
-    ],
+      "Led strategic partnerships and white-label collaborations with agencies, tech firms, and enterprise clients across Saudi Arabia and MENA.",
+    technologies: ["Strategic partnerships", "White-label collaborations"],
+    highlights: ["Strategic partnerships", "White-label collaborations"],
   },
   {
     company: "Federal Board of Revenue (FBR), Regional Tax Office",
     location: "Abbottabad, Pakistan",
-    role: "Engineering Intern — Networking & Frontend Development",
+    role: "Frontend Developer & Networking Intern",
     type: "Internship",
     description:
       "Supported networking infrastructure operations and contributed to internal frontend development at a federal government office. Built responsive UIs with HTML, CSS, JavaScript, and React, and gained hands-on experience with networking, version control, and team collaboration. Recognized in a formal certificate for punctuality, professionalism, and consistent technical contribution.",
@@ -252,5 +291,6 @@ export const experiences = [
       "Version Control",
       "Formal Recognition",
     ],
+    period: "Jan 2022 – Apr 2022",
   },
-] as const;
+];

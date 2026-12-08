@@ -23,6 +23,9 @@ export function Footer({ locale }: { locale: Locale }) {
         >
           {arabic ? "واتساب" : "WhatsApp"} <Arrow />
         </a>
+        <a href={`mailto:${profile.email}`}>
+          {arabic ? "البريد الإلكتروني" : "Email"} <Arrow />
+        </a>
         <a href={profile.github} target="_blank" rel="noopener noreferrer">
           GitHub <Arrow />
         </a>

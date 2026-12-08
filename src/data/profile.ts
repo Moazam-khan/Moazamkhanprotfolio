@@ -6,11 +6,12 @@ export const profile = {
   headline:
     "I build web products, connect systems, and turn business ideas into software.",
   description:
-    "Full stack developer in Riyadh building SaaS products, custom software, and mobile applications. Experienced in ERPNext customization, server deployment, and AI invoice automation with Ollama and OpenAI.",
+    "Full stack developer in Riyadh building SaaS products, custom software, and mobile applications. Experienced in ERPNext customization, ZATCA e-invoicing, and AI integration with OpenAI and Ollama.",
   linkedin: "https://www.linkedin.com/in/moazamkhan/",
   github: "https://github.com/Moazam-khan",
   /** E.164 format; the WhatsApp link and structured data derive from it. */
   phone: "+966502544790",
+  email: "contact@moazamkhan.com",
 } as const;
 
 export const capabilities = [
@@ -42,8 +43,12 @@ export const capabilities = [
       "Express",
       "REST APIs",
       "MongoDB",
+      "Python",
       "PostgreSQL",
+      "MySQL",
+      "MariaDB",
       "Prisma",
+      "Sequelize",
       "Supabase",
     ],
   },
@@ -65,6 +70,8 @@ export const capabilities = [
       "VPS selection & provisioning",
       "VPS configuration",
       "VPS deployment",
+      "GitHub Actions CI/CD",
+      "Cloudflare",
       "Website, data & email migration",
     ],
   },
@@ -73,9 +80,14 @@ export const capabilities = [
     name: "ERPNext & AI automation",
     title: "Make business systems work smarter.",
     description:
-      "ERPNext customization and server deployment, with Ollama and OpenAI integrations that create invoices from natural-language commands. Practical automation built around the way a business works.",
+      "ERPNext customization and server deployment through custom Frappe apps that stay safe across upgrades, with Ollama and OpenAI integrations that create invoices from natural-language commands. Practical automation built around the way a business works.",
     technologies: [
       "ERPNext",
+      "Frappe custom apps",
+      "DocTypes & hooks",
+      "Server & client scripts",
+      "Jinja print formats",
+      "Frappe REST API",
       "Server deployment",
       "Ollama",
       "OpenAI",
@@ -92,6 +104,7 @@ export const capabilities = [
     technologies: [
       "Custom software",
       "Mobile applications",
+      "React Native (Expo)",
       "Interface design",
       "UI/UX",
       "Business workflows",
@@ -109,9 +122,28 @@ export const capabilities = [
       "Document indexing",
       "Knowledge retrieval",
       "Query processing",
+      "Case & document analysis",
+      "AI chatbots",
+      "n8n automation",
       "SaaS AI integration",
       "Ollama",
       "OpenAI",
+    ],
+  },
+  {
+    number: "07",
+    name: "ZATCA e-invoicing",
+    title: "Make every invoice compliant.",
+    description:
+      "ZATCA Phase 2 (Fatoora) integration from onboarding to reporting, implemented end to end for three companies. Built into sales and accounting workflows for B2B and B2C invoices.",
+    technologies: [
+      "ZATCA Phase 2 (Fatoora)",
+      "CSR/CSID onboarding",
+      "UBL 2.1 XML",
+      "Invoice signing",
+      "QR codes",
+      "Clearance & reporting APIs",
+      "B2B & B2C invoices",
     ],
   },
 ] as const;
@@ -119,13 +151,14 @@ export const capabilities = [
 export const education = [
   {
     institution: "UET Peshawar",
-    qualification: "Bachelor of Science in Computer Systems Engineering",
+    qualification:
+      "Bachelor of Science in Computer Systems Engineering. Washington Accord–compliant programme.",
   },
   { institution: "TWPSAC Abbottabad", qualification: "Pre-Engineering" },
   { institution: "APSACS Risalpur Cantt", qualification: "Matriculation" },
 ] as const;
 
-/** Peer-reviewed work. Citation details are copied from the publisher's page. */
+/** Published research. Citation details are copied from the publisher's page. */
 export const publications = [
   {
     title:
@@ -138,10 +171,12 @@ export const publications = [
     issue: "8",
     pages: "270–278",
     datePublished: "2025-09-06",
+    presentedAt: "ICAENS 2025, Konya, Turkey",
+    presentedAtAr: "مؤتمر ICAENS 2025، قونية، تركيا",
     url: "https://as-proceeding.com/index.php/ijanser/article/view/2805",
     pdf: "https://as-proceeding.com/index.php/ijanser/article/view/2805/2672",
     summary:
-      "Classifies potato leaves as healthy, early blight or late blight. A custom CNN reached 98.04% accuracy; a fine-tuned DenseNet169 reached 99.92%.",
+      "Classifies potato leaves as healthy, early blight or late blight. A custom CNN reached 98.04% accuracy; a pre-trained DenseNet169 reached 99.92%.",
     summaryAr:
       "يصنّف أوراق البطاطس إلى سليمة أو مصابة باللفحة المبكرة أو المتأخرة. حقق نموذج CNN مخصص دقة ٩٨٫٠٤٪، وحقق نموذج DenseNet169 المدرّب مسبقًا دقة ٩٩٫٩٢٪.",
     keywords: [

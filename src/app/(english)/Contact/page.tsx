@@ -58,13 +58,16 @@ export default function ContactPage() {
             >
               Connect on LinkedIn <Arrow />
             </a>
+            <a className="text-link" href={`mailto:${profile.email}`}>
+              {profile.email} <Arrow />
+            </a>
           </div>
         </div>
         <div className="conversation-list">
           {[
             "SaaS & business applications",
             "Marketplaces & booking platforms",
-            "ERPNext customization & deployment",
+            "ERPNext customization & ZATCA e-invoicing",
             "Ollama & OpenAI integrations",
             "Custom software & mobile applications",
             "Interface & product design",

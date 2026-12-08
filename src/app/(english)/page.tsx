@@ -255,16 +255,16 @@ export default function Home() {
         <div className="experience-list">
           {[
             {
-              company: "B-IT Solutions",
-              role: "Full Stack Developer",
-              location: "Riyadh, Saudi Arabia",
-              text: "Enterprise web applications, API integrations, ZATCA e-invoicing, and performance optimization for business operations.",
+              company: "BI Technology (B-IT)",
+              role: "Full Stack Engineer",
+              location: "Riyadh, Saudi Arabia · Dec 2025 – Present",
+              text: "ZATCA Phase 2 e-invoicing for three companies, and an AI legal assistant that analyses 500+ PDFs for law firms. Enterprise and SaaS applications, from database to release.",
             },
             {
               company: "Feelgari Sculptures",
-              role: "Full Stack Developer",
-              location: "Riyadh, Saudi Arabia",
-              text: "Built the company website for a bespoke sculpture studio, and run both production sites: hosting, security, and uptime.",
+              role: "Software Engineer",
+              location: "Riyadh, Saudi Arabia · Nov 2025",
+              text: "Built the company website for a bespoke sculpture studio, and handled its logo, social media setup, hosting, and Google Business Profile.",
             },
             {
               company: "ERPNext & AI automation",
@@ -281,7 +281,7 @@ export default function Home() {
             {
               company: "Selsla Technology",
               role: "Full Stack Developer",
-              location: "Riyadh, Saudi Arabia",
+              location: "Riyadh, Saudi Arabia · Jan 2024 – May 2025",
               text: "School portals and legal service platforms. Reusable interfaces, admin dashboards, API endpoints, and file uploads.",
             },
           ].map((item, index) => (

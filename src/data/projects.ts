@@ -29,7 +29,7 @@ export const projects: Project[] = [
     context:
       "Patients need a clear way to discover clinics, compare specialties and services, and contact providers. Wejha Clinic brings these discovery and appointment workflows into an Arabic and English platform.",
     contribution:
-      "Built the Wejha Clinic website and patient mobile app for iOS and Android, connecting clinic discovery, provider information, and appointment workflows across web and mobile experiences.",
+      "Built the Wejha Clinic website with Next.js and the patient app for iOS and Android with React Native (Expo), connecting clinic discovery, provider information, and appointment workflows across web and mobile experiences.",
     features: [
       "Clinic and doctor discovery",
       "Search by specialty and city",
@@ -37,7 +37,7 @@ export const projects: Project[] = [
       "Arabic and English experiences",
       "Patient app available on iOS and Android",
     ],
-    stack: ["Next.js"],
+    stack: ["Next.js", "React Native", "Expo"],
     resources: [
       {
         label: "Patient app for iOS",
@@ -120,11 +120,17 @@ export const projects: Project[] = [
       "Inventory management",
       "Stripe & PayPal integration",
       "Automated email workflows",
+      "Media on Cloudflare R2, Images, and Stream",
     ],
     stack: [
       "Next.js",
+      "Express.js",
+      "PostgreSQL",
+      "Prisma",
       "Supabase",
       "Tailwind CSS",
+      "Cloudflare",
+      "Contabo VPS",
       "Resend",
       "Stripe",
       "PayPal",
@@ -143,14 +149,14 @@ export const projects: Project[] = [
     context:
       "Feelgari has designed and installed sculptures since 2009. The studio needed a website that lets the work speak first and turns interest from developers, hotels, and designers into project enquiries.",
     contribution:
-      "Built the company website as a full stack developer at Feelgari in Riyadh, and own it in production: domain, hosting, security, uptime monitoring, and the Google Business Profile.",
+      "Built the company website as a software engineer at Feelgari in Riyadh, and managed its domain, hosting, and Google Business Profile. Also provided the logo, social media setup, and UGC ads.",
     features: [
       "Artwork galleries for indoor and outdoor pieces",
       "Collections by space: hotels, malls, villas, parks, fountains",
       "Quote enquiries through a contact form and WhatsApp",
-      "Domain, hosting, and uptime managed in production",
+      "Domain, hosting, and Google Business Profile management",
     ],
-    stack: ["Next.js", "Hosting & DNS", "Uptime monitoring"],
+    stack: ["Next.js", "Hosting & DNS", "Google Business Profile"],
   },
   {
     slug: "own-it-digital",

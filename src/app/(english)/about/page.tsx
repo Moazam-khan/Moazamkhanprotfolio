@@ -40,7 +40,9 @@ export default function AboutPage() {
               I graduated in Computer Systems Engineering from UET Peshawar.
               Today, I build web applications across the frontend, backend, and
               the integrations that connect them. I also design custom software
-              solutions and develop mobile applications.
+              solutions and develop mobile applications, with 4+ years of
+              experience and clients in Saudi Arabia, the UAE, the UK, and
+              Thailand.
             </p>
             <p>
               My work includes marketplaces, service booking platforms, legal
@@ -54,6 +56,11 @@ export default function AboutPage() {
               I’ve integrated Ollama and OpenAI to create invoices from
               natural-language commands, connecting AI tools with practical
               business workflows.
+            </p>
+            <p>
+              At B-IT, I’ve implemented ZATCA Phase 2 e-invoicing for three
+              companies and built an AI legal assistant that analyses 500+ PDF
+              documents for lawyers.
             </p>
             <h3>How I think about the work.</h3>
             <p>

@@ -27,9 +27,9 @@ export default function ExperiencePage() {
                 </span>
                 <h2>{item.company}</h2>
                 <p className="career-role">{item.role}</p>
-                {item.location.trim().replace(/\s*\/\s*$/, "") && (
+                {(item.period || item.location) && (
                   <p className="eyebrow muted">
-                    {item.location.trim().replace(/\s*\/\s*$/, "")}
+                    {[item.period, item.location].filter(Boolean).join(" · ")}
                   </p>
                 )}
               </div>
