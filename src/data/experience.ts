@@ -122,7 +122,7 @@ export const experiences: Experience[] = [
   },
   {
     company: "Freelance — Full Stack Developer",
-    period: "2022",
+    period: "2022 – 2023",
     location: "Clients in KSA, UAE, UK & Thailand",
     role: "Full Stack Developer",
     type: "Freelance",

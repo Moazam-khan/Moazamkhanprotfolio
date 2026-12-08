@@ -22,6 +22,7 @@ test("the experience pages carry the CV's roles and dates", () => {
     "Dec 2025 – Present",
     "Nov 2025",
     "Jan 2024 – May 2025",
+    "2022 – 2023",
     "Jan 2022 – Apr 2022",
     "Wrapify Solutions",
     "Dec 2025 – Mar 2026",
