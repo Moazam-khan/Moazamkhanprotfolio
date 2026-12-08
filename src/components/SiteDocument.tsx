@@ -44,7 +44,7 @@ export const viewport: Viewport = { themeColor: "#080807" };
 export const metadata: Metadata = {
   ...(siteOrigin ? { metadataBase: new URL(siteOrigin) } : {}),
   title: {
-    default: "Moazam Khan — Full Stack Developer",
+    default: "Moazam Khan — Full Stack Engineer",
     template: "%s — Moazam Khan",
   },
   description: profile.description,
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
   authors: [{ name: profile.name, url: profile.linkedin }],
   robots: { index: !!siteOrigin, follow: !!siteOrigin },
   openGraph: {
-    title: "Moazam Khan — Full Stack Developer",
+    title: "Moazam Khan — Full Stack Engineer",
     description: profile.description,
     type: "website",
     locale: "en_US",
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
               url: `${siteOrigin}/images/social.png`,
               width: 1200,
               height: 630,
-              alt: "Moazam Khan — Full Stack Developer",
+              alt: "Moazam Khan — Full Stack Engineer",
             },
           ],
         }
@@ -76,7 +76,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Moazam Khan — Full Stack Developer",
+    title: "Moazam Khan — Full Stack Engineer",
     description: profile.description,
   },
 };

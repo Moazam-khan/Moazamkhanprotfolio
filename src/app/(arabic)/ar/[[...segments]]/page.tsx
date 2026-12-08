@@ -43,7 +43,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const [section, slug] = segments;
   const project = arabicProjects.find((item) => item.slug === slug);
   const title =
-    project?.title ?? titles[section as keyof typeof titles] ?? "مطور متكامل";
+    project?.title ??
+    titles[section as keyof typeof titles] ??
+    "مهندس برمجيات متكامل";
   const path =
     section === "Projects"
       ? "/work/"
@@ -59,7 +61,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   );
   return section
     ? metadata
-    : { ...metadata, title: { absolute: "معظم خان | مطور متكامل في الرياض" } };
+    : {
+        ...metadata,
+        title: { absolute: "معظم خان | مهندس برمجيات متكامل في الرياض" },
+      };
 }
 
 function Contact() {
@@ -202,7 +207,7 @@ function Home() {
         </div>
         <div className="hero-copy">
           <p className="eyebrow hero-kicker">
-            مطور متكامل · تطبيقات SaaS والذكاء الاصطناعي
+            مهندس برمجيات متكامل · ERPNext وZATCA والذكاء الاصطناعي
           </p>
           <h1 id="hero-title">
             معظم{" "}
@@ -261,9 +266,9 @@ function Home() {
         <div className="arabic-content" data-reveal>
           <h2>من هندسة الأنظمة إلى تطوير المنتجات</h2>
           <p>
-            أنا معظم خان، مطور متكامل وخريج هندسة أنظمة الحاسوب. أعمل في الرياض
-            وأربط الواجهات بواجهات البرمجة وقواعد البيانات والبنية التحتية
-            للنشر.
+            أنا معظم خان، مهندس برمجيات متكامل وخريج هندسة أنظمة الحاسوب. أعمل
+            في الرياض وأربط الواجهات بواجهات البرمجة وقواعد البيانات والبنية
+            التحتية للنشر.
           </p>
           <Link className="text-link" href="/ar/about/">
             المزيد عني <Arrow />
@@ -468,7 +473,7 @@ export default async function ArabicPage({ params }: Props) {
                 />
               </div>
               <div className="prose">
-                <h2>مطور متكامل في الرياض</h2>
+                <h2>مهندس برمجيات متكامل في الرياض</h2>
                 <p>
                   تخرجت في هندسة أنظمة الحاسوب من جامعة الهندسة والتقنية في
                   بيشاور. أعمل في تطوير الواجهات والخوادم والتكاملات، وأصمم

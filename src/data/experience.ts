@@ -122,11 +122,12 @@ export const experiences: Experience[] = [
   },
   {
     company: "Freelance — Full Stack Developer",
+    period: "2022",
     location: "Clients in KSA, UAE, UK & Thailand",
     role: "Full Stack Developer",
     type: "Freelance",
     description:
-      "Designed and built bilingual ERP and accounting features for Valeurx (hisabvaleurx.com), a Saudi accounting SaaS, including ZATCA Phase 2 workflows and AI-assisted features. Built and deployed responsive web applications for small businesses and individual clients using React and modern JavaScript frameworks. Designed and integrated REST APIs supporting dynamic content, authentication, and scalable client functionality. Managed hosting, domain configuration, and on-page SEO for production deployments. Delivered projects include: HAG (hag.ae), SAF Automation LLC (safautmationllc.com), Gems and Minerals Paradise — in progress (gemsandmineralsparadise-frontend-one.vercel.app), Own It Digital (ownitdigital.co.uk), Whippy Brothers (whippybrothers.uk), UJ Easy Life (ujeasylife.com), and the Moazam Khan Portfolio.",
+      "Designed and built bilingual ERP and accounting features for Valeurx (hisabvaleurx.com), a Saudi accounting SaaS. Built and deployed responsive web applications for small businesses and individual clients using React and modern JavaScript frameworks. Designed and integrated REST APIs supporting dynamic content, authentication, and scalable client functionality. Managed hosting, domain configuration, and on-page SEO for production deployments. Delivered projects include: HAG (hag.ae), SAF Automation LLC (safautmationllc.com), Gems and Minerals Paradise — in progress (gemsandmineralsparadise-frontend-one.vercel.app), Own It Digital (ownitdigital.co.uk), Whippy Brothers (whippybrothers.uk), UJ Easy Life (ujeasylife.com), and the Moazam Khan Portfolio.",
     technologies: [
       "React",
       "Next.js",

@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata(
   "About",
-  "Meet Moazam Khan, a full stack developer and Computer Systems Engineering graduate based in Riyadh.",
+  "Meet Moazam Khan, a full stack engineer and Computer Systems Engineering graduate based in Riyadh.",
   "/about/",
 );
 export default function AboutPage() {
@@ -17,7 +17,7 @@ export default function AboutPage() {
           label="About / The person & the perspective"
           title="A systems mind"
           emphasis="A product perspective"
-          description="I’m Moazam Khan. A full stack developer who enjoys connecting good interfaces with the engineering that makes them useful."
+          description="I’m Moazam Khan. A full stack engineer who enjoys connecting good interfaces with the systems that make them useful."
         />
         <div className="about-page-grid">
           <div className="about-photo">

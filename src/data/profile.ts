@@ -1,12 +1,12 @@
 export const profile = {
   name: "Moazam Khan",
-  role: "Full Stack Developer",
+  role: "Full Stack Engineer",
   location: "Riyadh, Saudi Arabia",
   shortLocation: "Riyadh, KSA",
   headline:
     "I build web products, connect systems, and turn business ideas into software.",
   description:
-    "Full stack developer in Riyadh building SaaS products, custom software, and mobile applications. Experienced in ERPNext customization, ZATCA e-invoicing, and AI integration with OpenAI and Ollama.",
+    "Full stack engineer in Riyadh building SaaS products, custom software, and mobile applications. Experienced in ERPNext customization, ZATCA e-invoicing, and AI integration with OpenAI and Ollama.",
   linkedin: "https://www.linkedin.com/in/moazamkhan/",
   github: "https://github.com/Moazam-khan",
   /** E.164 format; the WhatsApp link and structured data derive from it. */

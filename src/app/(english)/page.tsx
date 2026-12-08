@@ -13,8 +13,8 @@ import { profile } from "@/data/profile";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata = {
-  ...pageMetadata("Full Stack Developer in Riyadh", profile.description, "/"),
-  title: { absolute: "Moazam Khan | Full Stack Developer in Riyadh" },
+  ...pageMetadata("Full Stack Engineer in Riyadh", profile.description, "/"),
+  title: { absolute: "Moazam Khan | Full Stack Engineer in Riyadh" },
 };
 
 export default function Home() {
@@ -58,7 +58,7 @@ export default function Home() {
         </div>
         <div className="hero-copy">
           <p className="eyebrow hero-kicker">
-            Full Stack Developer · SaaS & AI
+            Full Stack Engineer · ERPNext, ZATCA & AI
           </p>
           <h1 id="hero-title">
             Moazam{" "}
@@ -177,10 +177,10 @@ export default function Home() {
               I connect the details people see with the systems they depend on.
             </p>
             <p>
-              I’m Moazam, a full stack developer and Computer Systems
-              Engineering graduate based in Riyadh. I work across interfaces,
-              APIs, databases, and deployment to turn business needs into
-              practical web applications.
+              I’m Moazam, a full stack engineer and Computer Systems Engineering
+              graduate based in Riyadh. I work across interfaces, APIs,
+              databases, and deployment to turn business needs into practical
+              web applications.
             </p>
             <p>
               My work spans SaaS products, ERPNext customization, AI automation,
