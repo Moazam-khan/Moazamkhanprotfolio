@@ -8,6 +8,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Expertise } from "@/components/Expertise";
 import { ContactSection } from "@/components/ContactSection";
+import { DownloadCv } from "@/components/DownloadCv";
 import { featuredProjects, projects } from "@/data/projects";
 import { profile } from "@/data/profile";
 import { pageMetadata } from "@/lib/site";
@@ -77,6 +78,7 @@ export default function Home() {
             <a href="#contact" className="text-link">
               Start a conversation <Arrow />
             </a>
+            <DownloadCv />
           </div>
         </div>
         <div className="hero-foot eyebrow">

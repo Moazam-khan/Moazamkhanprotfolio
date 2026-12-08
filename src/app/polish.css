@@ -764,3 +764,11 @@ html[dir="rtl"] .publication-title a {
   flex-wrap: wrap;
   row-gap: 14px;
 }
+/* CV download */
+.hero-actions {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+.cv-download {
+  margin: 0 0 48px;
+}

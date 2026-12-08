@@ -1,5 +1,6 @@
 import { PageIntro } from "@/components/PageIntro";
 import { ContactSection } from "@/components/ContactSection";
+import { DownloadCv } from "@/components/DownloadCv";
 import { experiences } from "@/data/experience";
 import { pageMetadata } from "@/lib/site";
 
@@ -18,6 +19,9 @@ export default function ExperiencePage() {
           emphasis="A connected perspective"
           description="Enterprise systems, independent projects, and the people behind them. My experience across software and business needs."
         />
+        <p className="cv-download">
+          <DownloadCv className="button button-light" />
+        </p>
         <div className="career-list">
           {experiences.map((item, index) => (
             <article key={item.company}>

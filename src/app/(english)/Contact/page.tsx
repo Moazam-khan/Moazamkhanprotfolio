@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { PageIntro } from "@/components/PageIntro";
+import { DownloadCv } from "@/components/DownloadCv";
 import { Arrow, WhatsApp } from "@/components/Icon";
 import { profile } from "@/data/profile";
 import { whatsappHref } from "@/lib/contact";
@@ -61,6 +62,7 @@ export default function ContactPage() {
             <a className="text-link" href={`mailto:${profile.email}`}>
               {profile.email} <Arrow />
             </a>
+            <DownloadCv />
           </div>
         </div>
         <div className="conversation-list">

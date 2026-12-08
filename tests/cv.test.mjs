@@ -62,3 +62,13 @@ test("the project count on the site matches the published project pages", () => 
   for (const route of ["ar", "ar/about"])
     assert.ok(text(route).includes(`${arabicCount} مشروعًا`), route);
 });
+
+test("the CV can be downloaded from the main English pages", () => {
+  for (const route of ["", "Experience", "Contact"])
+    assert.ok(
+      page(route).includes(
+        'href="https://drive.google.com/uc?export=download&amp;id=',
+      ),
+      route,
+    );
+});
