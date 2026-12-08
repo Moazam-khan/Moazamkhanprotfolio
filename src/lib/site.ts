@@ -4,8 +4,8 @@ import { languageLinks, localizePath, type Locale } from "./locales";
 const configuredOrigin =
   process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
   (process.env.VERCEL_ENV === "production"
-    ? // The apex domain: www has no DNS record, so it must not be canonical.
-      "https://moazamkhan.com"
+    ? // Vercel redirects the apex domain to www.
+      "https://www.moazamkhan.com"
     : undefined);
 export const siteOrigin = configuredOrigin
   ? new URL(configuredOrigin).origin
