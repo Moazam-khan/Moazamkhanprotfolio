@@ -191,18 +191,19 @@ export const publications = [
 ] as const;
 
 export const certifications = [
-  "CCNA: Introduction to Networks — Cisco Networking Academy, 2025",
-  "CCNA: Switching, Routing, and Wireless Essentials — Cisco Networking Academy, 2025",
-  "CCNA: Enterprise Networking, Security, and Automation — Cisco Networking Academy, 2025",
-  "Responsive Web Design — freeCodeCamp, 2025",
-  "Back End Development and APIs — freeCodeCamp, 2025",
+  "CCNA: Introduction to Networks — Cisco Networking Academy",
+  "CCNA: Switching, Routing, and Wireless Essentials — Cisco Networking Academy",
+  "CCNA: Enterprise Networking, Security, and Automation — Cisco Networking Academy",
+  "Responsive Web Design — freeCodeCamp",
+  "Back End Development and APIs — freeCodeCamp",
+  "Microsoft Excel with AI Masterclass — Skill Course",
 ] as const;
 
 export const achievements = [
   {
     title: "Green Youth Movement",
     detail:
-      "Appreciation certificate from the Prime Minister’s Office of Pakistan for contribution to the environmental initiative, 2024.",
+      "Club member. Received the Prime Minister of Pakistan’s letter of appreciation to members for their work on climate awareness.",
   },
   {
     title: "Prime Minister’s Laptop Scheme, Phase II",
@@ -212,12 +213,12 @@ export const achievements = [
   {
     title: "Let’s Help Welfare Society",
     detail:
-      "Executive member and campus ambassador at UET Peshawar, 2021–2023. Coordinated awareness drives and a blood donation awareness seminar.",
+      "Executive member and campus ambassador at UET Peshawar. Coordinated awareness drives and a blood donation awareness seminar.",
   },
   {
     title: "University & community",
     detail:
-      "Participated in the Anti-Narcotics Society’s Drug Addiction Awareness seminar and the UET Sports Society Expo 2024. Active player in the Riyadh Cricket League.",
+      "Participated in the Anti-Narcotics Society’s Drug Addiction Awareness seminar and the UET Sports Society Expo. Active player in the Riyadh Cricket League.",
   },
   {
     title: "Languages",

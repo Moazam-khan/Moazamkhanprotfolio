@@ -72,3 +72,17 @@ test("the CV can be downloaded from the main English pages", () => {
       route,
     );
 });
+
+test("certifications are listed by name, without dates", () => {
+  for (const route of ["Education", "ar/Education"]) {
+    const html = page(route);
+    const start = html.indexOf(
+      route === "Education" ? "certification-list" : "<h2>الشهادات</h2>",
+    );
+    assert.ok(start > 0, route);
+    const list = html.slice(start, html.indexOf("</ul>", start));
+    assert.equal(list.split("<li").length - 1, 6, route);
+    for (const year of ["2025", "٢٠٢٥"])
+      assert.ok(!list.includes(year), route + " " + year);
+  }
+});
