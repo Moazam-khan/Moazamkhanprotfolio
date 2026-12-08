@@ -47,8 +47,8 @@ export default function EducationPage() {
           <span className="eyebrow">04 / Technical capabilities</span>
           <Expertise />
         </section>
-        <section className="detail-section">
-          <span className="eyebrow">05 / Beyond the code</span>
+        <section className="detail-section" id="awards">
+          <span className="eyebrow">05 / Awards & community</span>
           <div>
             {achievements.map((item) => (
               <article className="education-item" key={item.title}>

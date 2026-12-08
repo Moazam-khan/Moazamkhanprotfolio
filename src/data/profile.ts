@@ -201,24 +201,32 @@ export const certifications = [
 
 export const achievements = [
   {
+    title: "Let’s Help Welfare Society",
+    detail:
+      "Executive member and campus ambassador at UET Peshawar. Awarded a certificate of appreciation. Coordinated awareness drives.",
+  },
+  {
+    title: "Blood Donation Awareness Seminar",
+    detail: "Certificate of participation from Let’s Help Welfare Society.",
+  },
+  {
+    title: "National Seminar on Drug Addiction Awareness",
+    detail: "Shield from the Anti-Narcotics Society at UET Peshawar.",
+  },
+  {
+    title: "Prime Minister’s Laptop Scheme, Phase II",
+    detail:
+      "Appreciation shield for serving as Assistant to Director during the national distribution programme at UET Peshawar.",
+  },
+  {
     title: "Green Youth Movement",
     detail:
       "Club member. Received the Prime Minister of Pakistan’s letter of appreciation to members for their work on climate awareness.",
   },
   {
-    title: "Prime Minister’s Laptop Scheme, Phase II",
+    title: "Sports",
     detail:
-      "Recognition shield for serving as Assistant to Director during the national distribution programme at UET Peshawar.",
-  },
-  {
-    title: "Let’s Help Welfare Society",
-    detail:
-      "Executive member and campus ambassador at UET Peshawar. Coordinated awareness drives and a blood donation awareness seminar.",
-  },
-  {
-    title: "University & community",
-    detail:
-      "Participated in the Anti-Narcotics Society’s Drug Addiction Awareness seminar and the UET Sports Society Expo. Active player in the Riyadh Cricket League.",
+      "Certificate of participation from the UET Sports Society Expo. Active player in the Riyadh Cricket League.",
   },
   {
     title: "Languages",

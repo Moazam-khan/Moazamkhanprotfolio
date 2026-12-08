@@ -86,3 +86,27 @@ test("certifications are listed by name, without dates", () => {
       assert.ok(!list.includes(year), route + " " + year);
   }
 });
+
+test("awards and community certificates appear in both languages", () => {
+  const expected = {
+    Education: [
+      "Let’s Help Welfare Society",
+      "Blood Donation Awareness Seminar",
+      "National Seminar on Drug Addiction Awareness",
+      "Prime Minister’s Laptop Scheme",
+      "Green Youth Movement",
+      "UET Sports Society Expo",
+    ],
+    "ar/Education": [
+      "جمعية Let’s Help",
+      "التبرع بالدم",
+      "جمعية مكافحة المخدرات",
+      "الحواسيب المحمولة",
+      "الحركة الشبابية",
+      "الجمعية الرياضية",
+    ],
+  };
+  for (const [route, names] of Object.entries(expected))
+    for (const name of names)
+      assert.ok(page(route).includes(name), route + ": " + name);
+});
